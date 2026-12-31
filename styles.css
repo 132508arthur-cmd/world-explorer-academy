@@ -182,3 +182,10 @@ button:active:not(:disabled){transform:scale(.96);filter:brightness(1.06)}
 .answer.correct,.g21-option.right,.connect-tile.paired{box-shadow:0 0 0 4px #9cf2c5,0 7px 18px #65d69a55!important}
 .answer.wrong,.g21-option.wrong{animation:shake .28s ease-in-out}
 @media(prefers-reduced-motion:reduce){.tap-spark,.happy-flash,.win-pop{animation-duration:.01ms!important;animation-iteration-count:1!important}}
+
+/* Simplificação dos efeitos: sem partículas ou animações decorativas contínuas. */
+.tap-spark,.happy-flash,.hero:after,.planet,.float-card,.connect-mascot,.celebration,.party-burst,.celebrate-cup,.big-stars,.result-cup{animation:none!important;}
+.tap-spark{display:none!important}
+button:active:not(:disabled){transform:scale(.98);filter:none}
+.answer.correct,.g21-option.right,.connect-tile.paired{box-shadow:0 0 0 3px #9cf2c5!important}
+.answer.wrong,.g21-option.wrong,.nudge{animation:none!important}

@@ -105,12 +105,12 @@ function matchingGame(){
  draw();
 }
 function missingGame(){
- const round=shuffle(countries).slice(0,4);let i=0,score=0;
+ const round=shuffle(countries).slice(0,5);let i=0,score=0;
  function draw(){
-  if(i===round.length){$("#activity-content").innerHTML='<div class="result-screen"><div class="result-cup">🔎</div><h3>Olhos de explorador!</h3><p>Você encontrou '+score+' de '+round.length+' bandeiras.</p><button class="primary-btn" id="missing-again">🎮 Jogar de novo! ↻</button></div>';$("#missing-again").onclick=missingGame;return}
-  const c=round[i],opts=shuffle([c,...shuffle(countries.filter(x=>x.name!==c.name)).slice(0,3)]);
-  $("#activity-content").innerHTML='<div class="quiz"><div class="quiz-topline"><span>🔎 🕵️ DETETIVES DAS BANDEIRAS</span><span>'+(i+1)+' / '+round.length+'</span></div><div class="missing-row">'+shuffle(countries.filter(x=>x.name!==c.name)).slice(0,3).map(x=>'<span>'+x.flag+'</span>').join("")+'<span class="missing-hole">?</span></div><h3>Qual bandeira fugiu?</h3><div class="answers">'+opts.map(x=>'<button class="answer" data-missing="'+x.name+'">'+x.flag+'<small>'+x.name+'</small></button>').join("")+'</div><div id="feedback"></div></div>';
-  document.querySelectorAll("[data-missing]").forEach(b=>b.onclick=()=>{const ok=b.dataset.missing===c.name;document.querySelectorAll("[data-missing]").forEach(x=>{x.disabled=true;if(x.dataset.missing===c.name)x.classList.add("correct")});if(!ok)b.classList.add("wrong");if(ok){score++;progress.stars++;save();b.classList.add("win-pop")}$("#feedback").innerHTML='<div class="feedback '+(ok?"good":"try")+'">'+(ok?"✨ Você encontrou!":"💡 A bandeira escondida era")+' <b>'+c.name+'</b>. '+c.fact+'</div><button class="primary-btn next-btn" id="missing-next">Próxima →</button>';$("#missing-next").onclick=()=>{i++;draw()}});
+  if(i===round.length){$("#activity-content").innerHTML='<div class="result-screen"><div class="result-cup">🧭</div><h3>Explorador incrível!</h3><p>Você descobriu '+score+' de '+round.length+' países pelas pistas!</p><button class="primary-btn" id="missing-again">🎮 Jogar de novo! ↻</button></div>';$("#missing-again").onclick=missingGame;return}
+  const c=round[i],opts=shuffle([c,...shuffle(countries.filter(x=>x.name!==c.name)).slice(0,2)]);
+  $("#activity-content").innerHTML='<div class="quiz clue-game"><div class="quiz-topline"><span>🕵️ DETETIVES DO MUNDO</span><span>PISTA '+(i+1)+' / '+round.length+'</span></div><div class="quiz-meter"><i style="width:'+i/round.length*100+'%"></i></div><div class="clue-emoji">🔍🌎</div><h3>Descubra o país misterioso!</h3><div class="country-clue">💡 '+c.fact+'</div><div class="answers">'+opts.map(x=>'<button class="answer" data-missing="'+x.name+'">'+x.flag+' <span>'+x.name+'</span></button>').join('')+'</div><div id="feedback"></div></div>';
+  document.querySelectorAll("[data-missing]").forEach(b=>b.onclick=()=>{const ok=b.dataset.missing===c.name;document.querySelectorAll("[data-missing]").forEach(x=>{x.disabled=true;if(x.dataset.missing===c.name)x.classList.add("correct")});if(!ok)b.classList.add("wrong");if(ok){score++;progress.stars++;save();b.classList.add("win-pop")}$("#feedback").innerHTML='<div class="feedback '+(ok?"good":"try")+'">'+(ok?"🎉 Pista descoberta!":"💡 O país era")+' <b>'+c.name+'</b>! Muito bem, explorador!</div><button class="primary-btn next-btn" id="missing-next">Próxima pista →</button>';$("#missing-next").onclick=()=>{i++;draw()}});
  }
  draw();
 }

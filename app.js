@@ -26,8 +26,8 @@ function playSound(kind="tap"){
   const Ctx=window.AudioContext||window.webkitAudioContext;
   if(!Ctx)return;
   if(!audioCtx)audioCtx=new Ctx();
-  if(audioCtx.state==="suspended")audioCtx.resume();
-  const patterns={tap:[[520,.045,.035]],success:[[660,.09,.07],[880,.12,.075],[1100,.16,.08]],oops:[[240,.13,.055],[180,.18,.05]],win:[[523,.10,.07],[659,.10,.07],[784,.12,.07],[1047,.24,.09]]};
+  if(audioCtx.state==="suspended")audioCtx.resume().catch(()=>{});
+  const patterns={tap:[[660,.075,.16]],success:[[660,.13,.22],[880,.15,.25],[1100,.22,.28]],oops:[[240,.17,.20],[180,.22,.18]],win:[[523,.16,.22],[659,.16,.24],[784,.18,.26],[1047,.32,.30]]};
   const now=audioCtx.currentTime;
   (patterns[kind]||patterns.tap).forEach((p,i)=>{
    const [freq,dur,vol]=p,osc=audioCtx.createOscillator(),gain=audioCtx.createGain();

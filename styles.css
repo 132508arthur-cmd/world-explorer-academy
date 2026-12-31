@@ -170,3 +170,15 @@ body{background:radial-gradient(circle at 8% 10%,#fff0a8 0 5%,transparent 22%),r
 .g21-country-list small{font-size:10px;color:#858ba6}
 @media(max-width:850px){.games21-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.games21-section{padding:20px}}
 @media(max-width:560px){.games21-grid{grid-template-columns:1fr}.game21-card{min-height:190px}.games21-heading{align-items:flex-start}.games21-count{font-size:11px;padding:9px}.g21-options{grid-template-columns:1fr}.g21-memory{grid-template-columns:repeat(4,1fr);gap:7px}.g21-memory-card{height:75px;font-size:25px}.g21-country-list{grid-template-columns:1fr}}
+
+
+/* Feedback sensorial: brilhos, confete e resposta tátil para os pequenos */
+.tap-spark{position:fixed;z-index:99999;pointer-events:none;font-size:22px;line-height:1;animation:spark-fly .78s cubic-bezier(.15,.7,.25,1) forwards;filter:drop-shadow(0 2px 2px #8b68aa35)}
+@keyframes spark-fly{0%{opacity:0;transform:translate(-50%,-50%) scale(.35) rotate(-25deg)}18%{opacity:1;transform:translate(-50%,-50%) scale(1.25) rotate(12deg)}100%{opacity:0;transform:translate(calc(-50% + var(--spark-x)),calc(-50% + var(--spark-y))) scale(.65) rotate(65deg)}}
+button{ -webkit-tap-highlight-color:transparent;touch-action:manipulation}
+button:active:not(:disabled){transform:scale(.96);filter:brightness(1.06)}
+.happy-flash{animation:happy-flash .48s ease-out}
+@keyframes happy-flash{0%{filter:brightness(1)}35%{filter:brightness(1.12) saturate(1.2)}100%{filter:brightness(1)}}
+.answer.correct,.g21-option.right,.connect-tile.paired{box-shadow:0 0 0 4px #9cf2c5,0 7px 18px #65d69a55!important}
+.answer.wrong,.g21-option.wrong{animation:shake .28s ease-in-out}
+@media(prefers-reduced-motion:reduce){.tap-spark,.happy-flash,.win-pop{animation-duration:.01ms!important;animation-iteration-count:1!important}}

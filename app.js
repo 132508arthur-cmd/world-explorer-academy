@@ -18,26 +18,39 @@ let progress={learned:[],stars:0,streak:0,review:[]};
 try{progress={...progress,...JSON.parse(localStorage.getItem(KEY)||"{}")}}catch(e){}
 const $=s=>document.querySelector(s);
 
-// Sons do Explorador: efeitos gerados no navegador (sem arquivos externos).
+// Sons e efeitos do Explorador: melodias curtas geradas no navegador, sem arquivos externos.
 let audioCtx=null, soundEnabled=true;
-function playSound(kind="tap"){
- if(!soundEnabled)return;
+function visualBurst(target,kind="tap"){
  try{
-  const Ctx=window.AudioContext||window.webkitAudioContext;
-  if(!Ctx)return;
-  if(!audioCtx)audioCtx=new Ctx();
-  if(audioCtx.state==="suspended")audioCtx.resume().catch(()=>{});
-  const patterns={tap:[[660,.075,.16]],success:[[660,.13,.22],[880,.15,.25],[1100,.22,.28]],oops:[[240,.17,.20],[180,.22,.18]],win:[[523,.16,.22],[659,.16,.24],[784,.18,.26],[1047,.32,.30]]};
-  const now=audioCtx.currentTime;
-  (patterns[kind]||patterns.tap).forEach((p,i)=>{
-   const [freq,dur,vol]=p,osc=audioCtx.createOscillator(),gain=audioCtx.createGain();
-   osc.type=kind==="oops"?"triangle":"sine";osc.frequency.setValueAtTime(freq,now+i*.105);
-   gain.gain.setValueAtTime(.0001,now+i*.105);gain.gain.exponentialRampToValueAtTime(vol,now+i*.105+.012);gain.gain.exponentialRampToValueAtTime(.0001,now+i*.105+dur);
-   osc.connect(gain);gain.connect(audioCtx.destination);osc.start(now+i*.105);osc.stop(now+i*.105+dur+.02);
+  const host=target&&target.getBoundingClientRect?target:$("#activity-content");
+  if(!host)return;
+  const r=host.getBoundingClientRect(),x=target&&target.getBoundingClientRect? r.left+r.width/2 : r.left+r.width/2,y=target&&target.getBoundingClientRect?r.top+r.height/2:r.top+r.height/2;
+  const symbols=kind==="success"||kind==="win"?["⭐","✨","🎉","💫","🌟"]:["✨","⭐","💖"];
+  for(let i=0;i<(kind==="success"||kind==="win"?12:5);i++){
+   const p=document.createElement("span");p.className="tap-spark";
+   p.textContent=symbols[i%symbols.length];p.style.left=(x+(Math.random()-.5)*(kind==="tap"?34:100))+"px";p.style.top=(y+(Math.random()-.5)*(kind==="tap"?24:70))+"px";
+   p.style.setProperty("--spark-x",((Math.random()-.5)*110)+"px");p.style.setProperty("--spark-y",(-25-Math.random()*85)+"px");
+   document.body.appendChild(p);setTimeout(()=>p.remove(),850);
+  }
+  if(kind==="success"||kind==="win"){const panel=$("#activity-content");if(panel){panel.classList.remove("happy-flash");void panel.offsetWidth;panel.classList.add("happy-flash")}}
+ }catch(e){}
+}
+function playSound(kind="tap",target=null){
+ if(!soundEnabled)return;
+ visualBurst(target||$("#activity-content"),kind);
+ try{
+  const Ctx=window.AudioContext||window.webkitAudioContext;if(!Ctx)return;
+  if(!audioCtx)audioCtx=new Ctx();if(audioCtx.state==="suspended")audioCtx.resume().catch(()=>{});
+  const patterns={tap:[[740,.055,.10],[990,.075,.07]],success:[[660,.11,.13],[880,.12,.15],[1047,.16,.15],[1320,.22,.12]],oops:[[330,.11,.10],[247,.16,.09]],win:[[523,.13,.13],[659,.13,.14],[784,.16,.15],[1047,.2,.16],[1318,.32,.13]]};
+  const now=audioCtx.currentTime,notes=patterns[kind]||patterns.tap;
+  notes.forEach((p,i)=>{const [freq,dur,vol]=p,t=now+i*(kind==="tap"?.055:.105),osc=audioCtx.createOscillator(),gain=audioCtx.createGain();
+   osc.type=kind==="oops"?"triangle":"sine";osc.frequency.setValueAtTime(freq,t);if(kind==="success"||kind==="win")osc.frequency.exponentialRampToValueAtTime(freq*1.025,t+dur);
+   gain.gain.setValueAtTime(.0001,t);gain.gain.exponentialRampToValueAtTime(vol,t+.012);gain.gain.exponentialRampToValueAtTime(.0001,t+dur);
+   osc.connect(gain);gain.connect(audioCtx.destination);osc.start(t);osc.stop(t+dur+.025);
   });
  }catch(e){}
 }
-document.addEventListener("click",e=>{const b=e.target.closest("button");if(b&&!b.matches("[data-answer],[data-continent],[data-flag],[data-country],[data-missing],.memory-card"))playSound("tap")});
+document.addEventListener("click",e=>{const b=e.target.closest("button");if(!b)return;const special=b.matches("[data-answer],[data-continent],[data-flag],[data-country],[data-missing],.memory-card,[data-a],[data-color],[data-rank],[data-region],[data-grid],[data-buy],[data-pack]");visualBurst(b,"tap");if(!special)playSound("tap",null)});
 
 const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(progress))}catch(e){};stats()};
 const today=new Date().toLocaleDateString("en-CA");

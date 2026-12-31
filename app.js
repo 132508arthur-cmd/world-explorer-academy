@@ -18,7 +18,7 @@ const $=s=>document.querySelector(s);const save=()=>{try{localStorage.setItem(KE
 function stats(){$("#learned-count").textContent=progress.learned.length;$("#stars-count").textContent=progress.stars+" ⭐";$("#streak").textContent=progress.streak;$("#progress-fill").style.width=Math.min(100,progress.learned.length/countries.length*100)+"%";$("#progress-label").textContent=progress.learned.length+" / "+countries.length+" countries"}
 function shuffle(a){return [...a].sort(()=>Math.random()-.5)}
 function scrollGame(){ $("#activity").scrollIntoView({behavior:"smooth",block:"start"}); }
-function setTab(name){document.querySelectorAll(".mode-tab").forEach(b=>b.classList.toggle("active",b.dataset-mode===name));if(name==="learn")lesson();if(name==="quiz")startQuiz("flag");if(name==="memory")memoryGame();if(name==="continents")continentGame()}
+function setTab(name){document.querySelectorAll(".mode-tab").forEach(b=>b.classList.toggle("active",b.dataset-mode===name));if(name==="learn")lesson();if(name==="quiz")startQuiz("flag");if(name==="memory")memoryGame();if(name==="continents")continentGame();if(name==="matching")matchingGame();if(name==="missing")missingGame()}
 function lesson(){const show=countries.filter(c=>!progress.learned.includes(c.name)).slice(0,6);const batch=show.length?show:countries.slice(0,6);batch.forEach(c=>{if(!progress.learned.includes(c.name))progress.learned.push(c.name)});save();$("#activity-content").innerHTML='<div class="lesson-grid">'+batch.map(c=>'<article class="country-tile"><div class="country-flag">'+c.flag+'</div><b>'+c.name+'</b><small>'+c.continent+'</small><p>'+c.fact+'</p></article>').join("")+'</div><div class="game-tip">✨ Explorer tip: say the country name out loud and point to its continent on a map.</div><div class="center"><button class="primary-btn" id="lesson-quiz">Take the flag challenge →</button></div>' ;$("#lesson-quiz").onclick=()=>setTab("quiz")}
 let quiz=[],qi=0,qscore=0,quizType="flag",locked=false;
 function startQuiz(type){quizType=type;quiz=shuffle(countries).slice(0,8);qi=0;qscore=0;renderQuiz()}
@@ -33,3 +33,23 @@ function continentGame(){const round=shuffle(countries).slice(0,6);let i=0,point
 $("#start-learning").onclick=()=>{scrollGame();setTab("learn")};$("#open-flags").onclick=()=>{scrollGame();setTab("learn")};$("#begin-lesson").onclick=()=>setTab("learn");document.querySelectorAll(".mode-tab").forEach(b=>b.onclick=()=>setTab(b.dataset.mode));stats();
 
 document.querySelectorAll('[data-launch]').forEach(button=>button.addEventListener('click',()=>{scrollGame();setTab(button.dataset.launch)}));
+
+function matchingGame(){
+ const set=shuffle(countries).slice(0,4);let selected=null,done=new Set(),tries=0;
+ function draw(){
+  $("#activity-content").innerHTML='<div class="game-intro"><span class="game-emoji">🧷</span><div><h3>Connect each flag to its country</h3><p>Tap a flag, then tap the matching name.</p></div><span class="move-counter">'+done.size+' / 4 matched</span></div><div class="match-board"><div class="match-column">'+set.map(c=>'<button class="match-choice flag-choice" data-flag="'+c.name+'" '+(done.has(c.name)?'disabled':'')+'>'+c.flag+'</button>').join('')+'</div><div class="match-column">'+shuffle(set).map(c=>'<button class="match-choice name-choice" data-name="'+c.name+'" '+(done.has(c.name)?'disabled':'')+'>'+c.name+'</button>').join('')+'</div></div><div id="match-feedback" class="game-tip">Choose a flag to begin.</div>';
+  document.querySelectorAll('.flag-choice').forEach(b=>b.onclick=()=>{selected=b.dataset.flag;document.querySelectorAll('.flag-choice').forEach(x=>x.classList.toggle('selected',x===b));$('#match-feedback').textContent='Now find the country name.'});
+  document.querySelectorAll('.name-choice').forEach(b=>b.onclick=()=>{if(!selected){$('#match-feedback').textContent='Pick a flag first!';return}tries++;if(b.dataset.name===selected){done.add(selected);progress.stars++;save();selected=null;if(done.size===4){$('#activity-content').innerHTML='<div class="result-screen"><div class="result-cup">🏅</div><h3>All flags connected!</h3><p>You matched all four countries in '+tries+' tries.</p><button class="primary-btn" id="matching-again">Play again ↻</button></div>';$('#matching-again').onclick=matchingGame}else draw()}else{$('#match-feedback').textContent='Almost! Look carefully and try another country.';b.classList.add('shake');setTimeout(()=>b.classList.remove('shake'),350)}});
+ }
+ draw();
+}
+function missingGame(){
+ let round=shuffle(countries).slice(0,6),i=0,score=0;
+ function draw(){
+  if(i>=round.length){$('#activity-content').innerHTML='<div class="result-screen"><div class="result-cup">🔎</div><h3>Sharp explorer eyes!</h3><p>You found '+score+' of '+round.length+' missing flags.</p><button class="primary-btn" id="missing-again">Play again ↻</button></div>';$('#missing-again').onclick=missingGame;return}
+  const answer=round[i],opts=shuffle([answer,...shuffle(countries.filter(c=>c.name!==answer.name)).slice(0,3)]);
+  $('#activity-content').innerHTML='<div class="quiz"><div class="quiz-topline"><span>🔎 MISSING FLAG</span><span>'+(i+1)+' / '+round.length+'</span></div><div class="quiz-meter"><i style="width:'+i/round.length*100+'%"></i></div><h3>Which flag is missing from this collection?</h3><div class="missing-row">'+shuffle(countries.filter(c=>c.name!==answer.name)).slice(0,3).map(c=>'<span>'+c.flag+'</span>').join('')+'<span class="missing-hole">?</span></div><div class="answers">'+opts.map(c=>'<button class="answer" data-missing="'+c.name+'">'+c.flag+'<small>'+c.name+'</small></button>').join('')+'</div><div id="feedback"></div></div>';
+  document.querySelectorAll('[data-missing]').forEach(b=>b.onclick=()=>{const ok=b.dataset.missing===answer.name;document.querySelectorAll('[data-missing]').forEach(x=>{x.disabled=true;if(x.dataset.missing===answer.name)x.classList.add('correct')});if(!ok)b.classList.add('wrong');if(ok){score++;progress.stars++;save()}$('#feedback').innerHTML='<div class="feedback '+(ok?'good':'try')+'">'+(ok?'✨ You found it!':'💡 The missing flag was')+' <b>'+answer.name+'</b>. '+answer.fact+'</div><button class="primary-btn next-btn" id="missing-next">Next →</button>';$('#missing-next').onclick=()=>{i++;draw()}});
+ }
+ draw();
+}

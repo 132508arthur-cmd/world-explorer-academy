@@ -16,3 +16,5 @@ Open `index.html` in a modern browser.
 The GitHub Actions workflow in `.github/workflows/deploy.yml` publishes the static site to GitHub Pages after pushes to `main`. In repository Settings → Pages, select **GitHub Actions** as the build and deployment source if it is not already selected.
 
 Progress is currently stored only in the browser using local storage. There are no accounts, cloud sync, or backend services in this MVP.
+
+<!-- Trigger a clean GitHub Pages deployment after the previous run produced duplicate artifacts. -->

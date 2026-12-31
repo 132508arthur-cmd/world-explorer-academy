@@ -20,21 +20,7 @@ const $=s=>document.querySelector(s);
 
 // Sons e efeitos do Explorador: melodias curtas geradas no navegador, sem arquivos externos.
 let audioCtx=null, soundEnabled=true;
-function visualBurst(target,kind="tap"){
- try{
-  const host=target&&target.getBoundingClientRect?target:$("#activity-content");
-  if(!host)return;
-  const r=host.getBoundingClientRect(),x=target&&target.getBoundingClientRect? r.left+r.width/2 : r.left+r.width/2,y=target&&target.getBoundingClientRect?r.top+r.height/2:r.top+r.height/2;
-  const symbols=kind==="success"||kind==="win"?["⭐","✨","🎉","💫","🌟"]:["✨","⭐","💖"];
-  for(let i=0;i<(kind==="success"||kind==="win"?12:5);i++){
-   const p=document.createElement("span");p.className="tap-spark";
-   p.textContent=symbols[i%symbols.length];p.style.left=(x+(Math.random()-.5)*(kind==="tap"?34:100))+"px";p.style.top=(y+(Math.random()-.5)*(kind==="tap"?24:70))+"px";
-   p.style.setProperty("--spark-x",((Math.random()-.5)*110)+"px");p.style.setProperty("--spark-y",(-25-Math.random()*85)+"px");
-   document.body.appendChild(p);setTimeout(()=>p.remove(),850);
-  }
-  if(kind==="success"||kind==="win"){const panel=$("#activity-content");if(panel){panel.classList.remove("happy-flash");void panel.offsetWidth;panel.classList.add("happy-flash")}}
- }catch(e){}
-}
+function visualBurst(){/* efeitos visuais removidos: mantemos apenas áudio leve e estável. */}
 function playSound(kind="tap",target=null){
  if(!soundEnabled)return;
  visualBurst(target||$("#activity-content"),kind);
@@ -50,7 +36,7 @@ function playSound(kind="tap",target=null){
   });
  }catch(e){}
 }
-document.addEventListener("click",e=>{const b=e.target.closest("button");if(!b)return;const special=b.matches("[data-answer],[data-continent],[data-flag],[data-country],[data-missing],.memory-card,[data-a],[data-color],[data-rank],[data-region],[data-grid],[data-buy],[data-pack]");if(special)visualBurst(b,"tap");else playSound("tap",b)});
+document.addEventListener("click",e=>{const b=e.target.closest("button");if(!b)return;const special=b.matches("[data-answer],[data-continent],[data-flag],[data-country],[data-missing],.memory-card,[data-a],[data-color],[data-rank],[data-region],[data-grid],[data-buy],[data-pack]");if(!special)playSound("tap",b)});
 
 const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(progress))}catch(e){};stats()};
 const today=new Date().toLocaleDateString("en-CA");

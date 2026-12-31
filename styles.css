@@ -72,3 +72,35 @@ body{background:linear-gradient(135deg,#f1f7ff 0%,#f8f2ff 48%,#effff9 100%)}
 @keyframes flag-pop{from{transform:scale(.65) rotate(-8deg);opacity:.3}to{transform:scale(1) rotate(0);opacity:1}}
 @keyframes twinkle{from{transform:rotate(-12deg) scale(.8)}to{transform:rotate(15deg) scale(1.2)}}
 @media(max-width:760px){.quiz{padding:10px 0}.quiz-flag{font-size:100px}.answer{min-height:62px;font-size:16px}.memory-card{height:100px}.match-choice{min-height:70px}.hero:after{right:12px;top:10px}}
+
+/* Liga-Liga: brincadeira principal para crianças */
+.connect-intro{display:flex;align-items:center;gap:16px;padding:18px;background:linear-gradient(110deg,#fff0b9,#ffe0ed,#e4e2ff);border-radius:24px;border:3px solid #fff}
+.connect-mascot{font-size:60px;animation:mascot-hop 1.4s ease-in-out infinite}
+.connect-intro h2{font:900 clamp(22px,4vw,32px) "Baloo 2";color:#5932b5;margin:0;text-shadow:1px 2px #fff}
+.connect-intro p{font-weight:800;color:#685b85;margin:3px 0 0;font-size:14px}
+.connect-progress{text-align:center;margin:18px auto 10px;padding:10px 16px;width:max-content;max-width:100%;border-radius:30px;background:#fff1b9;color:#8c5a00;font-weight:1000;font-size:13px}
+.connect-board{position:relative;display:grid;grid-template-columns:1fr 1fr;gap:clamp(12px,4vw,42px);max-width:760px;margin:15px auto}
+.connect-side{display:grid;gap:12px}
+.connect-tile{display:flex;align-items:center;justify-content:center;gap:14px;min-height:94px;padding:12px;border:4px solid white;border-radius:23px;cursor:pointer;box-shadow:0 7px 0 #b9b1df,0 10px 20px #56519b20;transition:transform .16s,box-shadow .16s;background:linear-gradient(145deg,#fff,#e9f7ff);color:#30245f}
+.connect-tile:nth-child(2){background:linear-gradient(145deg,#fff5d6,#ffe3eb)}
+.connect-tile:nth-child(3){background:linear-gradient(145deg,#e4fff1,#fff)}
+.connect-tile:nth-child(4){background:linear-gradient(145deg,#f1e8ff,#fff)}
+.connect-tile:hover:not(:disabled),.connect-tile.chosen{transform:translateY(-4px) rotate(-1deg);box-shadow:0 10px 0 #9c8de0,0 15px 24px #56519b2b;border-color:#ffca48}
+.connect-tile span{font:1000 clamp(18px,2.5vw,25px) "Baloo 2"}
+.flag-tile span{font-size:clamp(45px,7vw,68px);line-height:1}
+.connect-tile small{font-size:10px;font-weight:900;color:#81749d}
+.connect-tile.paired{opacity:.5;filter:saturate(.65);cursor:default;border-color:#72dca9;box-shadow:0 5px 0 #a4d9bd;background:#e6fff2}
+.connect-hint{text-align:center;margin:12px auto;padding:16px;border-radius:18px;background:#e8f8ff;color:#315d91;font-weight:1000;font-size:15px}
+.celebration{text-align:center;padding:24px 10px 30px;background:radial-gradient(circle at top,#fff2a9,#ffe0ef 48%,#e8e2ff);border:4px solid #fff;border-radius:30px;overflow:hidden;animation:celebrate-in .5s cubic-bezier(.2,1.5,.5,1)}
+.party-burst{font-size:clamp(25px,5vw,46px);animation:party-wiggle .7s ease-in-out infinite alternate}
+.celebrate-cup{font-size:100px;animation:cup-bounce .8s ease-in-out infinite alternate}
+.celebration h2{font:1000 clamp(30px,6vw,48px) "Baloo 2";color:#6437d2;margin:0;text-shadow:2px 3px #fff}
+.celebration p{font-size:17px;font-weight:900;color:#715b91}
+.big-stars{font-size:30px;margin:12px;animation:star-glow 1s ease-in-out infinite alternate}
+.nudge{animation:shake .3s}
+@keyframes mascot-hop{50%{transform:translateY(-8px) rotate(7deg)}}
+@keyframes cup-bounce{to{transform:translateY(-12px) rotate(5deg)}}
+@keyframes party-wiggle{to{transform:rotate(3deg) scale(1.06)}}
+@keyframes star-glow{to{transform:scale(1.12);filter:brightness(1.2)}}
+@keyframes celebrate-in{from{opacity:0;transform:scale(.82)}to{opacity:1;transform:scale(1)}}
+@media(max-width:600px){.connect-intro{align-items:flex-start;padding:13px;gap:9px}.connect-mascot{font-size:43px}.connect-board{gap:10px}.connect-tile{min-height:82px;flex-direction:column;gap:3px;padding:8px;border-radius:17px}.connect-tile small{font-size:9px}.connect-tile span{font-size:18px}.flag-tile span{font-size:48px}.connect-hint{font-size:13px}}

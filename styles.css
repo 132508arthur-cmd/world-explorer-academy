@@ -104,3 +104,19 @@ body{background:linear-gradient(135deg,#f1f7ff 0%,#f8f2ff 48%,#effff9 100%)}
 @keyframes star-glow{to{transform:scale(1.12);filter:brightness(1.2)}}
 @keyframes celebrate-in{from{opacity:0;transform:scale(.82)}to{opacity:1;transform:scale(1)}}
 @media(max-width:600px){.connect-intro{align-items:flex-start;padding:13px;gap:9px}.connect-mascot{font-size:43px}.connect-board{gap:10px}.connect-tile{min-height:82px;flex-direction:column;gap:3px;padding:8px;border-radius:17px}.connect-tile small{font-size:9px}.connect-tile span{font-size:18px}.flag-tile span{font-size:48px}.connect-hint{font-size:13px}}
+
+
+/* Reforço visual: mundo infantil colorido e respostas comemoradas */
+:root{--bg:#fff8e9;--purple:#7444e8;--deep:#5229c9}
+body{background:radial-gradient(circle at 8% 10%,#fff0a8 0 5%,transparent 22%),radial-gradient(circle at 92% 20%,#d9f8ff 0 7%,transparent 24%),linear-gradient(135deg,#fff8df,#fcecff 52%,#e9fff3)}
+.topic-card:nth-child(1){background:linear-gradient(145deg,#fff0ad,#fff)}
+.topic-card:nth-child(2){background:linear-gradient(145deg,#dff8ff,#fff)}
+.topic-card:nth-child(3){background:linear-gradient(145deg,#e5ffe8,#fff)}
+.topic-card:nth-child(4){background:linear-gradient(145deg,#ffe2ee,#fff)}
+.topic-card:nth-child(5){background:linear-gradient(145deg,#e9e1ff,#fff)}
+.answer.correct,.connect-tile.paired,.memory-card.matched{animation:win-pop .42s cubic-bezier(.2,1.7,.4,1)}
+.win-pop{animation:win-pop .42s cubic-bezier(.2,1.7,.4,1)!important}
+@keyframes win-pop{0%{transform:scale(.82) rotate(-3deg)}55%{transform:scale(1.12) rotate(3deg)}100%{transform:scale(1) rotate(0)}}
+.feedback.good:before{content:"✨ 🌟 🎉 ";font-size:22px;display:block;margin-bottom:5px}
+.connect-tile{touch-action:manipulation}
+@media(max-width:760px){.topic-card{box-shadow:0 8px 0 #ded7ff}.connect-tile{min-height:86px}}

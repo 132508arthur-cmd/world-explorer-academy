@@ -34,3 +34,41 @@ body{background:linear-gradient(135deg,#f1f7ff 0%,#f8f2ff 48%,#effff9 100%)}
 .missing-hole{background:#fff0d7;border-color:#ffae48;color:#e18a22}
 .bottom-note{background:linear-gradient(100deg,#fff1d9,#f1edff);border-color:#ffe2b6}
 @media(max-width:760px){.hero{border-radius:22px;padding:25px 18px 14px}.topbar{border-radius:0 0 16px 16px}}
+
+/* Visual infantil: grandes alvos, cores alegres e feedback de conquista */
+.hero{position:relative}
+.hero:after{content:"🌟";position:absolute;right:22px;top:16px;font-size:28px;animation:twinkle 1.8s ease-in-out infinite alternate}
+.primary-btn{border-radius:18px;font-size:16px;padding:15px 22px}
+.topic-card{border-radius:25px;border-width:3px}
+.topic-card h3{font-size:23px}
+.topic-illustration{height:112px}
+.learning-panel{border-radius:28px}
+.mode-tab{font-size:14px;padding:14px 16px}
+.quiz{max-width:720px;padding:18px 12px}
+.quiz-flag{font-size:clamp(92px,14vw,140px);line-height:1.25;margin:15px 0 20px;filter:drop-shadow(0 8px 8px #29345a20);animation:flag-pop .45s cubic-bezier(.2,1.5,.5,1)}
+.quiz h3{font-size:clamp(24px,4vw,32px);color:#4f37b5}
+.answers{gap:13px}
+.answer{font-size:clamp(15px,2vw,18px);min-height:66px;border-radius:19px;border-width:3px;box-shadow:0 5px 0 #dcd8f5}
+.answer:hover:not(:disabled){transform:translateY(-3px) scale(1.015)}
+.feedback{font-size:15px;padding:18px;border-radius:18px}
+.feedback.good{background:linear-gradient(110deg,#dcfff0,#effff8);border:2px solid #8be0b8}
+.feedback.try{background:linear-gradient(110deg,#fff5d9,#fffaf0);border:2px solid #ffdc8a}
+.next-btn{font-size:16px;min-width:190px}
+.memory-card{height:120px;border-radius:21px;font-size:17px}
+.memory-card .card-back{font-size:46px}
+.memory-card .card-face{font-size:clamp(25px,4vw,40px);font-weight:1000}
+.match-choice{min-height:78px;border-radius:19px;font-size:17px}
+.flag-choice{font-size:44px}
+.missing-row{font-size:clamp(38px,7vw,56px);gap:17px}
+.missing-hole{width:66px;height:66px;font-size:30px;border-width:3px}
+.result-screen{background:linear-gradient(145deg,#fff8df,#f3efff);border:3px solid white;border-radius:25px;padding:30px 16px}
+.result-cup{font-size:82px;animation:float 2s ease-in-out infinite}
+.result-screen h3{font-size:32px;color:#5a3bc9}
+.result-stars{color:#e6a800;font-size:30px}
+.country-tile{border-radius:20px;border-width:2px}
+.country-flag{font-size:55px}
+.country-tile b{font-size:16px}
+.game-tip{font-size:14px;border-radius:17px;padding:16px;background:#fff5d9;color:#805b13}
+@keyframes flag-pop{from{transform:scale(.65) rotate(-8deg);opacity:.3}to{transform:scale(1) rotate(0);opacity:1}}
+@keyframes twinkle{from{transform:rotate(-12deg) scale(.8)}to{transform:rotate(15deg) scale(1.2)}}
+@media(max-width:760px){.quiz{padding:10px 0}.quiz-flag{font-size:100px}.answer{min-height:62px;font-size:16px}.memory-card{height:100px}.match-choice{min-height:70px}.hero:after{right:12px;top:10px}}

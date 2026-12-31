@@ -57,7 +57,7 @@ function answer(btn,c){
  if(locked)return;locked=true;const ok=btn.dataset.answer===c.name;
  document.querySelectorAll("[data-answer]").forEach(b=>{b.disabled=true;if(b.dataset.answer===c.name)b.classList.add("correct")});
  if(!ok)btn.classList.add("wrong");
- if(ok){qscore++;progress.stars++}else if(!progress.review.includes(c.name))progress.review.push(c.name);
+ if(ok){qscore++;progress.stars++;btn.classList.add("win-pop")}else if(!progress.review.includes(c.name))progress.review.push(c.name);
  save();
  $("#feedback").innerHTML='<div class="feedback '+(ok?"good":"try")+'">'+(ok?"🎉 🎊 ACERTOU!":"💡 Quase lá!")+' <b>'+c.name+'</b> fica em '+c.continent+'. '+c.fact+'</div><button class="primary-btn next-btn" id="next">'+(qi===quiz.length-1?"Ver minhas estrelas":"Próxima!")+" →</button>";
  $("#next").onclick=()=>{qi++;renderQuiz()};
@@ -72,7 +72,7 @@ function memoryGame(){
   if(!first){first={i,c,b};return}
   moves++;$("#moves").textContent=moves+" tentativas";
   if(first.c.country.name===c.country.name&&first.c.kind!==c.kind){
-   matched.add(first.i);matched.add(i);b.classList.add("matched");first.b.classList.add("matched");progress.stars++;save();first=null;
+   matched.add(first.i);matched.add(i);b.classList.add("matched","win-pop");first.b.classList.add("matched","win-pop");progress.stars++;save();first=null;
    if(matched.size===cards.length)$("#memory-message").innerHTML="🏅 🏆 PARABÉNS! Você encontrou todos os pares! <button class='text-btn' id='memory-again'>Jogar de novo</button>";
    if($("#memory-again"))$("#memory-again").onclick=memoryGame;
   }else{
@@ -87,7 +87,7 @@ function continentGame(){
   if(i===round.length){$("#activity-content").innerHTML='<div class="result-screen"><div class="result-cup">🌍</div><h3>Aventura concluída!</h3><p>Você acertou '+points+' de '+round.length+' países.</p><button class="primary-btn" id="continent-again">Jogar de novo ↻</button></div>';$("#continent-again").onclick=continentGame;return}
   const c=round[i],opts=shuffle(["África","Ásia","Europa","América do Norte","América do Sul","Oceania"]);
   $("#activity-content").innerHTML='<div class="quiz"><div class="quiz-topline"><span>🧭 🌍 VIAGEM PELO PLANETA</span><span>'+(i+1)+' / '+round.length+'</span></div><div class="quiz-flag">'+c.flag+'</div><h3>Onde fica o país '+c.name+'?</h3><div class="answers">'+opts.map(o=>'<button class="answer" data-continent="'+o+'">'+o+'</button>').join("")+'</div><div id="feedback"></div></div>';
-  document.querySelectorAll("[data-continent]").forEach(b=>b.onclick=()=>{const ok=b.dataset.continent===c.continent;document.querySelectorAll("[data-continent]").forEach(x=>{x.disabled=true;if(x.dataset.continent===c.continent)x.classList.add("correct")});if(!ok)b.classList.add("wrong");if(ok){points++;progress.stars++;save()}$("#feedback").innerHTML='<div class="feedback '+(ok?"good":"try")+'">'+(ok?"🌟 Isso aí!":"💡 A resposta certa é")+' '+c.continent+'. '+c.fact+'</div><button class="primary-btn next-btn" id="continent-next">Próxima aventura →</button>';$("#continent-next").onclick=()=>{i++;draw()}});
+  document.querySelectorAll("[data-continent]").forEach(b=>b.onclick=()=>{const ok=b.dataset.continent===c.continent;document.querySelectorAll("[data-continent]").forEach(x=>{x.disabled=true;if(x.dataset.continent===c.continent)x.classList.add("correct")});if(!ok)b.classList.add("wrong");if(ok){points++;progress.stars++;save();b.classList.add("win-pop")}$("#feedback").innerHTML='<div class="feedback '+(ok?"good":"try")+'">'+(ok?"🌟 Isso aí!":"💡 A resposta certa é")+' '+c.continent+'. '+c.fact+'</div><button class="primary-btn next-btn" id="continent-next">Próxima aventura →</button>';$("#continent-next").onclick=()=>{i++;draw()}});
  }
  draw();
 }
@@ -110,7 +110,7 @@ function missingGame(){
   if(i===round.length){$("#activity-content").innerHTML='<div class="result-screen"><div class="result-cup">🔎</div><h3>Olhos de explorador!</h3><p>Você encontrou '+score+' de '+round.length+' bandeiras.</p><button class="primary-btn" id="missing-again">🎮 Jogar de novo! ↻</button></div>';$("#missing-again").onclick=missingGame;return}
   const c=round[i],opts=shuffle([c,...shuffle(countries.filter(x=>x.name!==c.name)).slice(0,3)]);
   $("#activity-content").innerHTML='<div class="quiz"><div class="quiz-topline"><span>🔎 🕵️ DETETIVES DAS BANDEIRAS</span><span>'+(i+1)+' / '+round.length+'</span></div><div class="missing-row">'+shuffle(countries.filter(x=>x.name!==c.name)).slice(0,3).map(x=>'<span>'+x.flag+'</span>').join("")+'<span class="missing-hole">?</span></div><h3>Qual bandeira fugiu?</h3><div class="answers">'+opts.map(x=>'<button class="answer" data-missing="'+x.name+'">'+x.flag+'<small>'+x.name+'</small></button>').join("")+'</div><div id="feedback"></div></div>';
-  document.querySelectorAll("[data-missing]").forEach(b=>b.onclick=()=>{const ok=b.dataset.missing===c.name;document.querySelectorAll("[data-missing]").forEach(x=>{x.disabled=true;if(x.dataset.missing===c.name)x.classList.add("correct")});if(!ok)b.classList.add("wrong");if(ok){score++;progress.stars++;save()}$("#feedback").innerHTML='<div class="feedback '+(ok?"good":"try")+'">'+(ok?"✨ Você encontrou!":"💡 A bandeira escondida era")+' <b>'+c.name+'</b>. '+c.fact+'</div><button class="primary-btn next-btn" id="missing-next">Próxima →</button>';$("#missing-next").onclick=()=>{i++;draw()}});
+  document.querySelectorAll("[data-missing]").forEach(b=>b.onclick=()=>{const ok=b.dataset.missing===c.name;document.querySelectorAll("[data-missing]").forEach(x=>{x.disabled=true;if(x.dataset.missing===c.name)x.classList.add("correct")});if(!ok)b.classList.add("wrong");if(ok){score++;progress.stars++;save();b.classList.add("win-pop")}$("#feedback").innerHTML='<div class="feedback '+(ok?"good":"try")+'">'+(ok?"✨ Você encontrou!":"💡 A bandeira escondida era")+' <b>'+c.name+'</b>. '+c.fact+'</div><button class="primary-btn next-btn" id="missing-next">Próxima →</button>';$("#missing-next").onclick=()=>{i++;draw()}});
  }
  draw();
 }

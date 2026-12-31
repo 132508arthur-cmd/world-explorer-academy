@@ -50,7 +50,7 @@ function playSound(kind="tap",target=null){
   });
  }catch(e){}
 }
-document.addEventListener("click",e=>{const b=e.target.closest("button");if(!b)return;const special=b.matches("[data-answer],[data-continent],[data-flag],[data-country],[data-missing],.memory-card,[data-a],[data-color],[data-rank],[data-region],[data-grid],[data-buy],[data-pack]");visualBurst(b,"tap");if(!special)playSound("tap",null)});
+document.addEventListener("click",e=>{const b=e.target.closest("button");if(!b)return;const special=b.matches("[data-answer],[data-continent],[data-flag],[data-country],[data-missing],.memory-card,[data-a],[data-color],[data-rank],[data-region],[data-grid],[data-buy],[data-pack]");if(special)visualBurst(b,"tap");else playSound("tap",b)});
 
 const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(progress))}catch(e){};stats()};
 const today=new Date().toLocaleDateString("en-CA");

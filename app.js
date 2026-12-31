@@ -1,16 +1,16 @@
 const countries=[
-{name:"Brazil",flag:"🇧🇷",continent:"South America",fact:"Brazil is the largest country in South America. Its flag has a green field, a yellow diamond and a blue globe."},
-{name:"Japan",flag:"🇯🇵",continent:"Asia",fact:"Japan is an island country in East Asia. The red circle on its flag represents the sun."},
-{name:"France",flag:"🇫🇷",continent:"Europe",fact:"France is in Europe. Its flag has three vertical stripes: blue, white and red."},
-{name:"South Africa",flag:"🇿🇦",continent:"Africa",fact:"South Africa is at the southern tip of Africa. Its flag has six colors."},
-{name:"Canada",flag:"🇨🇦",continent:"North America",fact:"Canada is in North America. Its flag features a red maple leaf."},
-{name:"Australia",flag:"🇦🇺",continent:"Oceania",fact:"Australia is both a country and a continent-sized landmass. Its flag includes stars."},
-{name:"Egypt",flag:"🇪🇬",continent:"Africa",fact:"Egypt is in northeastern Africa. The Nile River flows through the country."},
-{name:"Italy",flag:"🇮🇹",continent:"Europe",fact:"Italy is in southern Europe. Its flag has green, white and red vertical stripes."},
-{name:"India",flag:"🇮🇳",continent:"Asia",fact:"India is in South Asia. Its flag has saffron, white and green bands with a blue wheel."},
-{name:"Mexico",flag:"🇲🇽",continent:"North America",fact:"Mexico is in North America. Its flag shows an eagle and a snake in the central emblem."},
-{name:"Kenya",flag:"🇰🇪",continent:"Africa",fact:"Kenya is in East Africa. Its flag includes a traditional Maasai shield and spears."},
-{name:"Argentina",flag:"🇦🇷",continent:"South America",fact:"Argentina is in South America. Its flag has light blue and white stripes with a golden sun."}
+{name:"Brasil",flag:"🇧🇷",continent:"América do Sul",fact:"O Brasil é o maior país da América do Sul. Sua bandeira tem verde, amarelo, azul e branco."},
+{name:"Japão",flag:"🇯🇵",continent:"Ásia",fact:"O Japão é um país formado por ilhas. O círculo vermelho da bandeira representa o sol."},
+{name:"França",flag:"🇫🇷",continent:"Europa",fact:"A bandeira da França tem três faixas: azul, branca e vermelha."},
+{name:"África do Sul",flag:"🇿🇦",continent:"África",fact:"A África do Sul fica no sul do continente africano. Sua bandeira tem seis cores."},
+{name:"Canadá",flag:"🇨🇦",continent:"América do Norte",fact:"O Canadá fica na América do Norte e sua bandeira tem uma folha de bordo."},
+{name:"Austrália",flag:"🇦🇺",continent:"Oceania",fact:"A Austrália é um país da Oceania. Sua bandeira tem estrelas."},
+{name:"Egito",flag:"🇪🇬",continent:"África",fact:"O Egito fica no nordeste da África. O famoso rio Nilo passa por lá."},
+{name:"Itália",flag:"🇮🇹",continent:"Europa",fact:"A bandeira da Itália tem três faixas: verde, branca e vermelha."},
+{name:"Índia",flag:"🇮🇳",continent:"Ásia",fact:"A bandeira da Índia tem faixas laranja, branca e verde, com uma roda azul."},
+{name:"México",flag:"🇲🇽",continent:"América do Norte",fact:"O México fica na América do Norte. Sua bandeira mostra uma águia no centro."},
+{name:"Quênia",flag:"🇰🇪",continent:"África",fact:"O Quênia fica no leste da África. Sua bandeira tem um escudo tradicional."},
+{name:"Argentina",flag:"🇦🇷",continent:"América do Sul",fact:"A bandeira da Argentina tem faixas azul-claras e brancas e um sol dourado."}
 ];
 
 const KEY="wea-progress-v3";
@@ -49,7 +49,7 @@ let quiz=[],qi=0,qscore=0,locked=false;
 function startQuiz(){quiz=shuffle(countries).slice(0,8);qi=0;qscore=0;renderQuiz()}
 function renderQuiz(){
  if(qi>=quiz.length){$("#activity-content").innerHTML='<div class="result-screen"><div class="result-cup">🏆</div><h3>'+qscore+' / '+quiz.length+' respostas certas!</h3><p>'+(qscore>=6?"Uau! Você é um craque das bandeiras!":"Muito bem! Tente mais uma vez e ganhe estrelas!")+'</p><div class="result-stars">⭐ '+qscore+'</div><button class="primary-btn" id="again">🎮 Jogar de novo! ↻</button></div>';$("#again").onclick=startQuiz;return}
- locked=false;const c=quiz[qi],opts=shuffle([c,...shuffle(countries.filter(x=>x.name!==c.name)).slice(0,3)]);
+ locked=false;const c=quiz[qi],opts=shuffle([c,...shuffle(countries.filter(x=>x.name!==c.name)).slice(0,2)]);
  $("#activity-content").innerHTML='<div class="quiz"><div class="quiz-topline"><span>🎉 SUPER DESAFIO DAS BANDEIRAS</span><span>RODADA '+(qi+1)+' / '+quiz.length+'</span></div><div class="quiz-meter"><i style="width:'+qi/quiz.length*100+'%"></i></div><div class="quiz-flag">'+c.flag+'</div><h3>🤔 Você conhece esta bandeira?</h3><div class="answers">'+opts.map(o=>'<button class="answer" data-answer="'+o.name+'">'+o.name+'</button>').join("")+'</div><div id="feedback"></div></div>';
  document.querySelectorAll("[data-answer]").forEach(b=>b.onclick=()=>answer(b,c));
 }
@@ -63,7 +63,7 @@ function answer(btn,c){
  $("#next").onclick=()=>{qi++;renderQuiz()};
 }
 function memoryGame(){
- const chosen=shuffle(countries).slice(0,6),cards=shuffle(chosen.flatMap(c=>[{country:c,kind:"flag"},{country:c,kind:"name"}]));
+ const chosen=shuffle(countries).slice(0,3),cards=shuffle(chosen.flatMap(c=>[{country:c,kind:"flag"},{country:c,kind:"name"}]));
  let first=null,matched=new Set(),moves=0,waiting=false;
  $("#activity-content").innerHTML='<div class="game-intro"><span class="game-emoji">🧩</span><div><h3>Memória divertida</h3><p>Vire duas cartinhas e encontre a bandeira e seu país!</p></div><span class="move-counter" id="moves">0 tentativas</span></div><div class="memory-grid">'+cards.map((c,i)=>'<button class="memory-card" data-index="'+i+'"><span class="card-back">?</span><span class="card-face">'+(c.kind==="flag"?c.country.flag:c.country.name)+'</span></button>').join("")+'</div><div id="memory-message" class="game-tip">👆 Toque em duas cartinhas para achar os pares!</div>';
  document.querySelectorAll(".memory-card").forEach(b=>b.onclick=()=>{
@@ -82,7 +82,7 @@ function memoryGame(){
  });
 }
 function continentGame(){
- const round=shuffle(countries).slice(0,8);let i=0,points=0;
+ const round=shuffle(countries).slice(0,5);let i=0,points=0;
  function draw(){
   if(i===round.length){$("#activity-content").innerHTML='<div class="result-screen"><div class="result-cup">🌍</div><h3>Aventura concluída!</h3><p>Você acertou '+points+' de '+round.length+' países.</p><button class="primary-btn" id="continent-again">Jogar de novo ↻</button></div>';$("#continent-again").onclick=continentGame;return}
   const c=round[i],opts=shuffle(["Africa","Asia","Europe","North America","South America","Oceania"]);
@@ -92,16 +92,20 @@ function continentGame(){
  draw();
 }
 function matchingGame(){
- const set=shuffle(countries).slice(0,4);let selected=null,done=new Set(),tries=0;
+ const set=shuffle(countries).slice(0,4);let selected=null,done=new Set(),dragging=false;
+ function celebrate(){
+  $("#activity-content").innerHTML='<div class="celebration"><div class="party-burst">🎉✨🎊✨🎉</div><div class="celebrate-cup">🏆</div><h2>VOCÊ CONSEGUIU!</h2><p>Todos os países encontraram seus pares!</p><div class="big-stars">⭐ ⭐ ⭐</div><button class="primary-btn" id="matching-again">🚀 Jogar outra vez</button></div>';
+  $("#matching-again").onclick=matchingGame;
+ }
  function draw(){
-  $("#activity-content").innerHTML='<div class="game-intro"><span class="game-emoji">🧷</span><div><h3>🧩 Quem é o dono desta bandeira?</h3><p>Toque na bandeira e depois escolha o país certo!</p></div><span class="move-counter">'+done.size+' / 4</span></div><div class="match-board"><div class="match-column">'+set.map(c=>'<button class="match-choice flag-choice" data-flag="'+c.name+'" '+(done.has(c.name)?"disabled":"")+'>'+c.flag+'</button>').join("")+'</div><div class="match-column">'+shuffle(set).map(c=>'<button class="match-choice name-choice" data-name="'+c.name+'" '+(done.has(c.name)?"disabled":"")+'>'+c.name+'</button>').join("")+'</div></div><div id="match-feedback" class="game-tip">👆 Escolha uma bandeira para começar!</div>';
-  document.querySelectorAll(".flag-choice").forEach(b=>b.onclick=()=>{selected=b.dataset.flag;document.querySelectorAll(".flag-choice").forEach(x=>x.classList.toggle("selected",x===b));$("#match-feedback").textContent="Muito bem! Agora toque no nome do país!"});
-  document.querySelectorAll(".name-choice").forEach(b=>b.onclick=()=>{if(!selected){$("#match-feedback").textContent="Escolha uma bandeira primeiro!";return}tries++;if(b.dataset.name===selected){done.add(selected);progress.stars++;save();selected=null;if(done.size===4){$("#activity-content").innerHTML='<div class="result-screen"><div class="result-cup">🏅</div><h3>🎉 Você ligou todos os pares!</h3><p>Você conseguiu em '+tries+' tentativas.</p><button class="primary-btn" id="matching-again">Jogar de novo</button></div>';$("#matching-again").onclick=matchingGame}else draw()}else{$("#match-feedback").textContent="Quase! Tente outro nome!";b.classList.add("shake");setTimeout(()=>b.classList.remove("shake"),350)}});
+  $("#activity-content").innerHTML='<div class="connect-intro"><div class="connect-mascot">🦊</div><div><h2>🌈 LIGA-LIGA DOS PAÍSES!</h2><p>Una cada bandeira ao país igualzinho. Toque na bandeira e depois no nome!</p></div></div><div class="connect-progress">⭐ PARES ENCONTRADOS: '+done.size+' / '+set.length+'</div><div class="connect-board"><div class="connect-side">'+set.map(c=>'<button class="connect-tile flag-tile '+(done.has(c.name)?'paired':'')+'" data-flag="'+c.name+'" '+(done.has(c.name)?'disabled':'')+'><span>'+c.flag+'</span><small>Quem sou eu?</small></button>').join('')+'</div><div class="connect-side">'+shuffle(set).map(c=>'<button class="connect-tile name-tile '+(done.has(c.name)?'paired':'')+'" data-country="'+c.name+'" '+(done.has(c.name)?'disabled':'')+'><span>'+c.name+'</span><small>É meu par!</small></button>').join('')+'</div></div><div class="connect-hint" id="connect-hint">👆 Escolha uma bandeira para começar!</div>';
+  document.querySelectorAll("[data-flag]").forEach(b=>b.onclick=()=>{selected=b.dataset.flag;document.querySelectorAll("[data-flag]").forEach(x=>x.classList.toggle("chosen",x===b));$("#connect-hint").textContent="Muito bem! Agora encontre o nome "+selected+"!";});
+  document.querySelectorAll("[data-country]").forEach(b=>b.onclick=()=>{if(!selected){$("#connect-hint").textContent="Primeiro escolha uma bandeira!";return}if(b.dataset.country===selected){done.add(selected);progress.stars+=2;save();selected=null;if(done.size===set.length){celebrate();return}draw();$("#connect-hint").textContent="🎉 Isso! Par encontrado!";}else{$("#connect-hint").textContent="Quase! Olhe a bandeira e tente outro nome. 💪";b.classList.remove("nudge");void b.offsetWidth;b.classList.add("nudge");}});
  }
  draw();
 }
 function missingGame(){
- const round=shuffle(countries).slice(0,6);let i=0,score=0;
+ const round=shuffle(countries).slice(0,4);let i=0,score=0;
  function draw(){
   if(i===round.length){$("#activity-content").innerHTML='<div class="result-screen"><div class="result-cup">🔎</div><h3>Olhos de explorador!</h3><p>Você encontrou '+score+' de '+round.length+' bandeiras.</p><button class="primary-btn" id="missing-again">🎮 Jogar de novo! ↻</button></div>';$("#missing-again").onclick=missingGame;return}
   const c=round[i],opts=shuffle([c,...shuffle(countries.filter(x=>x.name!==c.name)).slice(0,3)]);

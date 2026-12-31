@@ -1,71 +1,14 @@
 <!doctype html>
-<html lang="en">
-<head>
-  <meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-  <meta name="theme-color" content="#f7f8ff"><meta name="description" content="A playful way for kids to learn world geography, countries and flags.">
-  <title>World Explorer Academy — Learn the world</title>
-  <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;600;700;800;900&family=Baloo+2:wght@600;700;800&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="styles.css">
-</head>
-<body>
-  <div class="ambient ambient-one"></div><div class="ambient ambient-two"></div>
-  <header class="topbar wrap">
-    <a class="brand" href="#" aria-label="World Explorer Academy home"><span class="brand-mark">✦</span><span>world explorer<span class="brand-sub">ACADEMY</span></span></a>
-    <nav><a href="#journey">Your journey</a><a href="#learn">Explore topics</a></nav>
-    <div class="top-actions"><span class="streak">🔥 <b id="streak">0</b> day streak</span><button class="avatar" aria-label="Explorer profile">🧑‍🚀</button></div>
-  </header>
-  <main class="wrap">
-    <section class="hero" id="journey">
-      <div class="hero-copy"><div class="eyebrow"><span class="sparkle">✦</span> YOUR WORLD IS WAITING</div>
-        <h1>Big world.<br><span>Bright discoveries.</span></h1>
-        <p class="hero-text">Learn about amazing places, recognize flags, and discover how our world fits together — one adventure at a time.</p>
-        <button class="primary-btn" id="start-learning">Start exploring <span>→</span></button>
-        <div class="hero-proof"><span class="mini-avatars">👧 🧒 👦</span><span>Learn a little. Discover a lot.</span></div>
-      </div>
-      <div class="hero-art" aria-label="Illustration of a globe and travel elements">
-        <div class="orbit orbit-a"></div><div class="orbit orbit-b"></div>
-        <div class="planet">🌎</div><div class="float-card card-plane">✈️</div><div class="float-card card-flag">🇯🇵</div><div class="float-card card-star">⭐</div><div class="float-card card-pin">📍</div>
-        <div class="art-label"><span>✦</span> Explore everywhere!</div>
-      </div>
-    </section>
-    <section class="progress-strip">
-      <div class="progress-intro"><div class="progress-icon">🎒</div><div><b>Your explorer progress</b><small>Every new fact is a step forward.</small></div></div>
-      <div class="progress-stat"><strong id="learned-count">0</strong><small>places learned</small></div>
-      <div class="progress-stat"><strong id="stars-count">0 ⭐</strong><small>stars earned</small></div>
-      <div class="progress-track"><div id="progress-fill"></div></div>
-    </section>
-    <section class="section-heading" id="learn"><div><div class="eyebrow">PICK YOUR NEXT DISCOVERY</div><h2>Where shall we go today?</h2><p>Start by learning, then put your new knowledge into practice.</p></div><span class="heading-doodle">✧</span></section>
-    <section class="topic-grid">
-      <article class="topic-card featured">
-        <div class="topic-top"><span class="topic-icon">🚩</span><span class="tag">START HERE</span></div>
-        <div class="topic-illustration flags-art"><span>🇧🇷</span><span>🇯🇵</span><span>🇫🇷</span><span>🇿🇦</span></div>
-        <h3>Flags of the world</h3><p>Meet countries through their flags, colors and symbols.</p>
-        <div class="topic-meta"><span>🌍 12 countries to explore</span><span>⏱ 5 min</span></div>
-        <button class="topic-btn" id="open-flags">Explore flags <span>→</span></button>
-      </article>
-      <article class="topic-card">
-        <div class="topic-top"><span class="topic-icon purple">🗺️</span><span class="tag tag-purple">COMING NEXT</span></div>
-        <div class="topic-illustration map-art">🌎 <span>✦</span> 🧭</div>
-        <h3>Continents & maps</h3><p>Discover the seven continents and the oceans between them.</p>
-        <div class="topic-meta"><span>🧭 Geography basics</span></div><button class="topic-btn secondary" disabled>Coming soon</button>
-      </article>
-      <article class="topic-card">
-        <div class="topic-top"><span class="topic-icon orange">🦁</span><span class="tag tag-orange">COMING NEXT</span></div>
-        <div class="topic-illustration animal-art">🦒 🐘 🐧</div>
-        <h3>Animals & nature</h3><p>Meet incredible animals and learn where they live.</p>
-        <div class="topic-meta"><span>🌱 Nature discoveries</span></div><button class="topic-btn secondary" disabled>Coming soon</button>
-      </article>
-    </section>
-    <section class="learning-panel" id="activity">
-      <div class="panel-heading"><div><div class="eyebrow">YOUR FIRST MISSION</div><h2>Flag explorer challenge</h2><p>Look closely, learn the clue, and see what you remember.</p></div><span class="mission-badge">🎯 MISSION 01</span></div>
-      <div class="mode-tabs"><button class="mode-tab active" data-mode="learn">📖 Learn</button><button class="mode-tab" data-mode="practice">🧠 Practice</button><button class="mode-tab" data-mode="review">🔁 Review</button></div>
-      <div id="activity-content" class="activity-content">
-        <div class="welcome-activity"><div class="welcome-emoji">🚩</div><div><h3>Ready to meet your first countries?</h3><p>Start with a quick lesson about flags from around the world.</p></div><button class="primary-btn small" id="begin-lesson">Let's learn <span>→</span></button></div>
-      </div>
-    </section>
-    <section class="bottom-note"><span>💡</span><div><b>Curiosity makes a great explorer.</b><p>Take your time. Read the clues. Learning is the real achievement!</p></div></section>
-  </main>
-  <footer class="wrap"><a class="brand footer-brand" href="#"><span class="brand-mark">✦</span><span>world explorer<span class="brand-sub">ACADEMY</span></span></a><span>Learn the world, one discovery at a time.</span><span>Made for curious minds ✨</span></footer>
-  <script src="app.js"></script>
-</body></html>
+<html lang="en"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="theme-color" content="#f7f8ff"><meta name="description" content="Playful geography quests that help kids learn countries, flags and continents."><title>World Explorer Academy — Learn by exploring</title><link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;600;700;800;900&family=Baloo+2:wght@600;700;800&display=swap" rel="stylesheet"><link rel="stylesheet" href="styles.css"></head>
+<body><div class="ambient ambient-one"></div><div class="ambient ambient-two"></div>
+<header class="topbar wrap"><a class="brand" href="#"><span class="brand-mark">✦</span><span>world explorer<span class="brand-sub">ACADEMY</span></span></a><nav><a href="#journey">My journey</a><a href="#learn">Discover</a><a href="#activity">Play & learn</a></nav><div class="top-actions"><span class="streak">🔥 <b id="streak">1</b> day streak</span><span class="avatar">🧑‍🚀</span></div></header>
+<main class="wrap"><section class="hero" id="journey"><div class="hero-copy"><div class="eyebrow"><span class="sparkle">✦</span> THE WORLD IS YOUR PLAYGROUND</div><h1>Explore more.<br><span>Know more.</span></h1><p class="hero-text">Jump into fun learning quests. Discover countries, unlock flag knowledge, and become a world explorer — one mission at a time.</p><button class="primary-btn" id="start-learning">Start my adventure <span>→</span></button><div class="hero-proof"><span>🎯</span><span>Real learning. Playful missions. Big discoveries.</span></div></div><div class="hero-art"><div class="orbit orbit-a"></div><div class="orbit orbit-b"></div><div class="planet">🌎</div><div class="float-card card-plane">✈️</div><div class="float-card card-flag">🇯🇵</div><div class="float-card card-star">⭐</div><div class="float-card card-pin">📍</div><div class="art-label"><span>✦</span> Mission: discover the world!</div></div></section>
+<section class="progress-strip"><div class="progress-intro"><div class="progress-icon">🎒</div><div><b>Explorer level: beginner</b><small id="progress-label">0 / 12 countries</small></div></div><div class="progress-stat"><strong id="learned-count">0</strong><small>countries explored</small></div><div class="progress-stat"><strong id="stars-count">0 ⭐</strong><small>stars collected</small></div><div class="progress-track"><div id="progress-fill"></div></div></section>
+<section class="section-heading" id="learn"><div><div class="eyebrow">CHOOSE YOUR ADVENTURE</div><h2>Every mission teaches you something.</h2><p>Explore a topic, play a challenge, and build real-world knowledge.</p></div><span class="heading-doodle">✧</span></section>
+<section class="topic-grid"><article class="topic-card featured"><div class="topic-top"><span class="topic-icon">🚩</span><span class="tag">12 COUNTRIES</span></div><div class="topic-illustration flags-art"><span>🇧🇷</span><span>🇯🇵</span><span>🇫🇷</span><span>🇿🇦</span></div><h3>Flags of the world</h3><p>Learn the flags, names and fascinating facts about countries.</p><div class="topic-meta"><span>🌍 Learn + quiz</span><span>⭐ Earn stars</span></div><button class="topic-btn" id="open-flags">Enter flag world <span>→</span></button></article>
+<article class="topic-card"><div class="topic-top"><span class="topic-icon purple">🧩</span><span class="tag tag-purple">BRAIN GAME</span></div><div class="topic-illustration map-art">🧠 <span>✦</span> 🧩</div><h3>Memory match</h3><p>Flip cards, match flags with countries, and train your memory.</p><div class="topic-meta"><span>🎮 Interactive game</span></div><button class="topic-btn secondary" data-launch="memory">Play memory <span>→</span></button></article>
+<article class="topic-card"><div class="topic-top"><span class="topic-icon orange">🧭</span><span class="tag tag-orange">MAP SKILLS</span></div><div class="topic-illustration animal-art">🌎 🗺️ ✨</div><h3>Continents quest</h3><p>Discover where countries are located around our planet.</p><div class="topic-meta"><span>🌐 Geography challenge</span></div><button class="topic-btn secondary" data-launch="continents">Start quest <span>→</span></button></article></section>
+<section class="learning-panel" id="activity"><div class="panel-heading"><div><div class="eyebrow">YOUR ADVENTURE ZONE</div><h2>Play. Discover. Remember.</h2><p>Complete missions to collect stars and grow your knowledge.</p></div><span class="mission-badge">🚀 EXPLORER HUB</span></div>
+<div class="mode-tabs"><button class="mode-tab active" data-mode="learn">📚 Learn</button><button class="mode-tab" data-mode="quiz">🚩 Flag quest</button><button class="mode-tab" data-mode="memory">🧩 Memory</button><button class="mode-tab" data-mode="continents">🧭 Continents</button></div><div id="activity-content" class="activity-content"><div class="welcome-activity"><div class="welcome-emoji">🚩</div><div><h3>Your first mission is waiting!</h3><p>Meet countries, learn a clue, then test what you remember.</p></div><button class="primary-btn small" id="begin-lesson">Begin mission <span>→</span></button></div></div></section>
+<section class="bottom-note"><span>💡</span><div><b>Every game has a learning mission.</b><p>Have fun, stay curious, and remember what you discover. That's how explorers level up!</p></div></section></main>
+<footer class="wrap"><a class="brand footer-brand" href="#"><span class="brand-mark">✦</span><span>world explorer<span class="brand-sub">ACADEMY</span></span></a><span>Learn the world, one discovery at a time.</span><span>Made for curious minds ✨</span></footer><script src="app.js"></script></body></html>

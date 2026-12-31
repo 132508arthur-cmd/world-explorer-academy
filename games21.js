@@ -1,127 +1,77 @@
-/* World Explorer Academy — 21 atividades interativas */
+/* 21 jogos: cinco modos originais + dezesseis mecânicas exclusivas */
 (()=>{
 "use strict";
 const $=s=>document.querySelector(s);
-const base=[
-{name:"Brasil",flag:"🇧🇷",continent:"América do Sul",capital:"Brasília",region:"América",culture:"O samba, o frevo e o Carnaval fazem parte de muitas tradições brasileiras.",fact:"É o maior país da América do Sul."},
-{name:"Japão",flag:"🇯🇵",continent:"Ásia",capital:"Tóquio",region:"Ásia Oriental",culture:"No Japão, o hanami é a tradição de apreciar as flores de cerejeira.",fact:"É um arquipélago formado por muitas ilhas."},
-{name:"França",flag:"🇫🇷",continent:"Europa",capital:"Paris",region:"Europa Ocidental",culture:"A França é conhecida por sua arte, moda, culinária e museus.",fact:"A Torre Eiffel fica em Paris."},
-{name:"África do Sul",flag:"🇿🇦",continent:"África",capital:"Pretória",region:"África Austral",culture:"O país tem muitas línguas e tradições culturais.",fact:"Sua bandeira reúne seis cores."},
-{name:"Canadá",flag:"🇨🇦",continent:"América do Norte",capital:"Ottawa",region:"América do Norte",culture:"O hóquei no gelo é um esporte muito popular no Canadá.",fact:"A folha de bordo aparece em sua bandeira."},
-{name:"Austrália",flag:"🇦🇺",continent:"Oceania",capital:"Camberra",region:"Oceania",culture:"A cultura australiana inclui tradições dos povos aborígenes e das ilhas do Estreito de Torres.",fact:"Cangurus vivem naturalmente na Austrália."},
-{name:"Egito",flag:"🇪🇬",continent:"África",capital:"Cairo",region:"Norte da África",culture:"O Egito tem uma história antiga ligada ao rio Nilo.",fact:"As pirâmides de Gizé ficam no Egito."},
-{name:"Itália",flag:"🇮🇹",continent:"Europa",capital:"Roma",region:"Europa Meridional",culture:"A culinária italiana é conhecida por pratos como pizza e massas.",fact:"Roma é conhecida por seu Coliseu."},
-{name:"Índia",flag:"🇮🇳",continent:"Ásia",capital:"Nova Délhi",region:"Sul da Ásia",culture:"O festival das luzes, Diwali, é celebrado por muitas pessoas na Índia.",fact:"O Taj Mahal fica na Índia."},
-{name:"México",flag:"🇲🇽",continent:"América do Norte",capital:"Cidade do México",region:"América do Norte",culture:"O Día de Muertos é uma celebração cultural importante no México.",fact:"Sua bandeira tem um emblema de águia."},
-{name:"Quênia",flag:"🇰🇪",continent:"África",capital:"Nairóbi",region:"África Oriental",culture:"O Quênia tem muitas comunidades e tradições, incluindo a cultura Maasai.",fact:"É conhecido por suas savanas e vida selvagem."},
-{name:"Argentina",flag:"🇦🇷",continent:"América do Sul",capital:"Buenos Aires",region:"América",culture:"O tango é uma expressão cultural famosa da Argentina.",fact:"Sua bandeira tem um sol dourado."}
+const C=[
+["Brasil","🇧🇷","América do Sul","Brasília","Samba e Carnaval","Maior país da América do Sul",8.516],
+["Japão","🇯🇵","Ásia","Tóquio","Hanami","Arquipélago no leste da Ásia",.378],
+["França","🇫🇷","Europa","Paris","Arte e culinária","Torre Eiffel em Paris",.643],
+["África do Sul","🇿🇦","África","Pretória","Muitas línguas","Tem três capitais",1.221],
+["Canadá","🇨🇦","América do Norte","Ottawa","Hóquei no gelo","Folha de bordo na bandeira",9.985],
+["Austrália","🇦🇺","Oceania","Camberra","Culturas aborígenes","Cangurus vivem naturalmente lá",7.692],
+["Egito","🇪🇬","África","Cairo","História do Nilo","Pirâmides de Gizé",1.001],
+["Itália","🇮🇹","Europa","Roma","Pizza e massas","Coliseu em Roma",.301],
+["Índia","🇮🇳","Ásia","Nova Délhi","Festival Diwali","Taj Mahal na Índia",3.287],
+["México","🇲🇽","América do Norte","Cidade do México","Día de Muertos","Águia na bandeira",1.964],
+["Quênia","🇰🇪","África","Nairóbi","Cultura Maasai","Conhecido por suas savanas",.580],
+["Argentina","🇦🇷","América do Sul","Buenos Aires","Tango","Sol dourado na bandeira",2.780]
+].map(x=>({name:x[0],flag:x[1],continent:x[2],capital:x[3],culture:x[4],fact:x[5],area:x[6]}));
+const G=[
+["world-challenge","Desafio do Explorador","🌎","Perguntas variadas","quiz"],
+["flag-master","Mestre das Bandeiras","🚩","Jogo original de bandeiras","oldquiz"],
+["capital-challenge","Capital em Foco","⌨️","Digite a capital sem alternativas","typing"],
+["map-explorer","Mapa dos Continentes","🗺️","Jogo original dos continentes","oldcontinents"],
+["family-battle","Batalha em Família","👨‍👩‍👧‍👦","Revezamento entre duas equipes","family"],
+["mystery-country","País Misterioso","🕵️","Revele pistas aos poucos","mystery"],
+["geography-master","Bingo Geográfico","🎯","Marque os países chamados no tabuleiro","bingo"],
+["continent-adventure","Organize os Continentes","🧭","Classifique cartões em regiões","sort"],
+["world-memory","Memória dos Países","🧩","Jogo original de memória","oldmemory"],
+["advanced-flags","Monte a Bandeira","🎨","Monte a sequência de cores","builder"],
+["find-country","Caça ao País","🔎","Encontre o país por uma pista","hunt"],
+["true-false","Fato ou Fake","⚖️","Julgue afirmações verdadeiras ou falsas","tf"],
+["timed-rounds","Corrida dos Continentes","⏱️","Toque nos países da região pedida","reaction"],
+["country-continent","Rota de Viagem","✈️","Monte uma rota sem repetir destinos","route"],
+["cultural-discoveries","Detetives da Cultura","🎭","Descubra a origem de tradições","culture"],
+["geography-missions","Maior para Menor","📏","Ordene países por área territorial","rank"],
+["flag-memory","Passaporte do Explorador","🛂","Carimbe cinco regiões do planeta","passport"],
+["world-capitals","Coordenadas Secretas","📍","Localize um país numa grade","grid"],
+["parent-child","Mercadinho do Mundo","🛍️","Faça compras dentro do orçamento","market"],
+["regional-journey","Mala para Cada Clima","🧳","Escolha itens para uma viagem","climate"],
+["daily-discovery","Diário de Descobertas","☀️","Leia e registre uma curiosidade","diary"]
 ];
-const games=[
-["world-challenge","World Explorer Challenge","🌎","Desafio misto com países, bandeiras e capitais.","mixed"],
-["flag-master","Flag Master","🚩","Reconheça bandeiras e escolha o país correto.","flag"],
-["capital-challenge","Capital Challenge","🏙️","Descubra a capital de cada país.","capital"],
-["map-explorer","Map Explorer","🗺️","Associe países aos seus continentes.","continent"],
-["family-battle","Family Battle","👨‍👩‍👧‍👦","Duas equipes se revezam para somar pontos.","family"],
-["mystery-country","Mystery Country","🕵️","Use pistas para revelar o país misterioso.","clue"],
-["geography-master","Geography Master","🧠","Perguntas variadas em nível avançado.","advanced"],
-["continent-adventure","Continent Adventure","🧭","Explore os continentes em uma jornada de perguntas.","continent-run"],
-["world-memory","World Memory","🧩","Encontre pares de bandeira e nome do país.","memory"],
-["advanced-flags","Advanced Flag Identification","🏅","Identifique bandeiras com opções mais parecidas.","advanced-flag"],
-["find-country","Find the Country","🔎","Encontre o país a partir de uma característica.","find"],
-["true-false","True or False Challenge","⚖️","Decida se as curiosidades são verdadeiras ou falsas.","truefalse"],
-["timed-rounds","Timed Quiz Rounds","⏱️","Responda o máximo que conseguir antes do tempo acabar.","timed"],
-["country-continent","Country Exploration by Continent","🌐","Escolha um continente e explore seus países.","continent-pick"],
-["cultural-discoveries","Cultural Discoveries","🎭","Descubra tradições e curiosidades culturais.","culture"],
-["geography-missions","Geography Missions","🚀","Complete uma sequência de pequenas missões.","missions"],
-["flag-memory","Flag Memory Games","🎴","Memorize bandeiras e encontre os pares iguais.","flag-memory"],
-["world-capitals","World Capitals Challenge","🏛️","Uma rodada especial dedicada às capitais.","capital-timed"],
-["parent-child","Parent vs. Child Challenge","👪","Adulto e criança disputam perguntas alternadas.","duel"],
-["regional-journey","Regional Exploration Journey","🧳","Viaje por regiões do planeta e descubra seus países.","region"],
-["daily-discovery","Daily Discovery","☀️","Uma descoberta diária com pergunta e curiosidade.","daily"]
-];
-const oldModes={ "map-explorer":"continents","mystery-country":"missing","world-memory":"memory" };
-function install(){
- const panel=$(".learning-panel");
- if(!panel||$("#all-21-games"))return;
- const section=document.createElement("section");section.id="all-21-games";section.className="games21-section";
- section.innerHTML='<div class="games21-heading"><div><div class="eyebrow">🎮 CENTRAL DE JOGOS</div><h2>21 aventuras para explorar em família!</h2><p>Escolha uma missão, jogue junto e ganhe estrelinhas.</p></div><span class="games21-count">21 JOGOS</span></div><div class="games21-grid">'+games.map((g,i)=>'<article class="game21-card"><div class="game21-icon">'+g[2]+'</div><div class="game21-num">JOGO '+String(i+1).padStart(2,"0")+'</div><h3>'+g[1]+'</h3><p>'+g[3]+'</p><button type="button" data-game21="'+g[0]+'">Jogar agora <span>→</span></button></article>').join("")+'</div>';
- panel.parentNode.insertBefore(section,panel);
- section.addEventListener("click",e=>{const b=e.target.closest("[data-game21]");if(b)launch(b.dataset.game21)});
-}
-let score=0,round=0,items=[],kind="",team=0,timer=null,seconds=30,used=new Set();
-function sound(type="success"){try{if(window.playSound){window.playSound(type);return}const C=window.AudioContext||window.webkitAudioContext;if(!C)return;const c=new C(),o=c.createOscillator(),g=c.createGain();o.frequency.value=type==="oops"?220:880;g.gain.value=.06;o.connect(g);g.connect(c.destination);o.start();o.stop(c.currentTime+.13)}catch(e){}}
-function shuffle(a){return [...a].sort(()=>Math.random()-.5)}
-function award(n=1){try{const k="wea-progress-v3",p=JSON.parse(localStorage.getItem(k)||"{}");p.stars=(p.stars||0)+n;localStorage.setItem(k,JSON.stringify(p));const el=$("#stars-count");if(el)el.textContent=p.stars+" ⭐"}catch(e){}}
-function show(html){const target=$("#activity-content");if(target){target.innerHTML=html;target.scrollIntoView({behavior:"smooth",block:"nearest"})}}
+const sh=a=>[...a].sort(()=>Math.random()-.5),pick=()=>C[Math.floor(Math.random()*C.length)];
+let active="",score=0,timer=null;
+function sound(ok=true){try{if(window.playSound){window.playSound(ok?"success":"oops");return}const A=window.AudioContext||window.webkitAudioContext;if(A){const c=new A(),o=c.createOscillator();o.frequency.value=ok?880:220;o.connect(c.destination);o.start();o.stop(c.currentTime+.12)}}catch(e){}}
+function star(n=1){try{let k="wea-progress-v3",p=JSON.parse(localStorage.getItem(k)||"{}");p.stars=(p.stars||0)+n;localStorage.setItem(k,JSON.stringify(p));if($("#stars-count"))$("#stars-count").textContent=p.stars+" ⭐"}catch(e){}}
+function show(title,desc,body){const el=$("#activity-content");if(el){el.innerHTML='<div class="g21-game"><h3>'+title+'</h3><p>'+desc+'</p>'+body+'</div>';el.scrollIntoView({behavior:"smooth",block:"nearest"})}}
+function end(title,msg){clearInterval(timer);show(title,msg,'<button class="primary-btn" id="g21-again">Jogar novamente</button>');$("#g21-again").onclick=()=>launch(active)}
+function options(items,attr){return '<div class="g21-options">'+items.map(x=>'<button class="g21-option" '+attr+'="'+x+'">'+x+'</button>').join("")+'</div>'}
 function launch(id){
- clearInterval(timer);if(window.scrollGame)window.scrollGame();
- if(oldModes[id]&&typeof window.setTab==="function"){window.setTab(oldModes[id]);return}
- const game=games.find(g=>g[0]===id);if(!game)return;
- kind=game[4];score=0;round=0;team=0;used.clear();
- if(kind==="memory"||kind==="flag-memory"){memory(kind);return}
- if(kind==="family"||kind==="duel"){family(kind);return}
- if(kind==="timed"||kind==="capital-timed"){timed(kind);return}
- if(kind==="continent-pick"){continentPick();return}
- if(kind==="missions"){missions();return}
- nextQuestion();
+ clearInterval(timer);active=id;score=0;
+ const old={"map-explorer":"continents","world-memory":"memory"};
+ if(old[id])return window.setTab(old[id]);
+ if(id==="flag-master")return window.setTab("quiz");
+ if(id==="world-challenge")return quiz();
+ const f={"capital-challenge":typing,"family-battle":family,"mystery-country":mystery,"geography-master":bingo,"continent-adventure":sort,"advanced-flags":builder,"find-country":hunt,"true-false":tf,"timed-rounds":reaction,"country-continent":route,"cultural-discoveries":culture,"geography-missions":rank,"flag-memory":passport,"world-capitals":grid,"parent-child":market,"regional-journey":climate,"daily-discovery":diary}[id];if(f)f();
 }
-function questionFor(c){
- const wrong=shuffle(base.filter(x=>x.name!==c.name));
- let prompt="",correct="",opts=[],extra="";
- switch(kind){
- case "flag":case "advanced-flag": prompt=kind==="flag"?"Qual país tem esta bandeira?":"Observe os detalhes: qual país usa esta bandeira?";extra='<div class="g21-bigflag">'+c.flag+'</div>';correct=c.name;opts=[c.name,...wrong.slice(0,kind==="flag"?3:4).map(x=>x.name)];break;
- case "capital":case "capital-timed":prompt="Qual é a capital de "+c.name+"?";extra='<div class="g21-bigflag">'+c.flag+'</div>';correct=c.capital;opts=[c.capital,...wrong.slice(0,3).map(x=>x.capital)];break;
- case "continent":case "continent-run":prompt="Em qual continente fica "+c.name+"?";extra='<div class="g21-bigflag">'+c.flag+'</div>';correct=c.continent;opts=[...new Set([c.continent,...shuffle(base.map(x=>x.continent)).filter(x=>x!==c.continent)])].slice(0,4);break;
- case "clue":case "find":prompt=kind==="find"?"Que país combina com esta descoberta?":"Qual é o país misterioso?";extra='<div class="g21-clue">💡 '+c.fact+'</div>';correct=c.name;opts=[c.name,...wrong.slice(0,3).map(x=>x.name)];break;
- case "truefalse":{const truth=Math.random()>.35,other=base.find(x=>x.continent!==c.continent);prompt=truth?c.name+" fica em "+c.continent+".":c.name+" fica em "+other.continent+".";correct=truth?"Verdadeiro":"Falso";opts=["Verdadeiro","Falso"];extra='<div class="g21-bigflag">'+c.flag+'</div>';break}
- case "culture":prompt="Qual país está ligado a esta tradição?";extra='<div class="g21-clue">🎭 '+c.culture+'</div>';correct=c.name;opts=[c.name,...wrong.slice(0,3).map(x=>x.name)];break;
- case "region":prompt="Em qual região está "+c.name+"?";extra='<div class="g21-bigflag">'+c.flag+'</div>';correct=c.region;opts=[...new Set([c.region,...shuffle(base.map(x=>x.region)).filter(x=>x!==c.region)])].slice(0,4);break;
- case "daily":prompt="Descoberta do dia: qual país é este?";extra='<div class="g21-bigflag">'+c.flag+'</div><div class="g21-clue">'+c.fact+'</div>';correct=c.name;opts=[c.name,...wrong.slice(0,3).map(x=>x.name)];break;
- case "advanced":{const fields=["capital","continent","region"];const f=fields[round%fields.length];prompt=f==="capital"?"Qual é a capital de "+c.name+"?":f==="continent"?"Em qual continente fica "+c.name+"?":"Em qual região fica "+c.name+"?";extra='<div class="g21-bigflag">'+c.flag+'</div>';correct=c[f];opts=[correct,...shuffle(base.filter(x=>x.name!==c.name).map(x=>x[f])).filter((v,i,a)=>a.indexOf(v)===i)].slice(0,3);break}
- default:prompt="Qual país corresponde a esta bandeira?";extra='<div class="g21-bigflag">'+c.flag+'</div>';correct=c.name;opts=[c.name,...wrong.slice(0,3).map(x=>x.name)];
- }
- return {c,prompt,correct,opts:shuffle(opts),extra};
-}
-function nextQuestion(){
- if(round>=5){finish();return}
- let c=base[Math.floor(Math.random()*base.length)];let tries=0;while(used.has(c.name)&&tries++<20)c=base[Math.floor(Math.random()*base.length)];used.add(c.name);
- const q=questionFor(c);renderQuestion(q);
-}
-function renderQuestion(q){
- const isDaily=kind==="daily";
- show('<div class="g21-game"><div class="g21-top"><b>🌟 MISSÃO '+(round+1)+' / 5</b><span>Pontos: '+score+'</span></div><div class="g21-progress"><i style="width:'+round/5*100+'%"></i></div>'+q.extra+'<h3>'+q.prompt+'</h3><div class="g21-options">'+q.opts.map(o=>'<button class="g21-option" data-g21-answer="'+encodeURIComponent(o)+'">'+o+'</button>').join("")+'</div><div id="g21-feedback"></div></div>');
- document.querySelectorAll("[data-g21-answer]").forEach(b=>b.onclick=()=>answer(b,q));
-}
-function answer(btn,q){
- document.querySelectorAll("[data-g21-answer]").forEach(b=>b.disabled=true);
- const value=decodeURIComponent(btn.dataset.g21Answer),ok=value===q.correct;
- if(ok){score++;award(kind==="advanced"||kind==="advanced-flag"?2:1);sound("success");btn.classList.add("right")}else{sound("oops");btn.classList.add("wrong");document.querySelectorAll("[data-g21-answer]").forEach(b=>{if(decodeURIComponent(b.dataset.g21Answer)===q.correct)b.classList.add("right")})}
- $("#g21-feedback").innerHTML='<div class="g21-feedback '+(ok?"good":"try")+'">'+(ok?"🎉 Muito bem!":"💡 Boa tentativa!")+' <b>'+q.correct+'</b><br>'+q.c.fact+'</div><button class="primary-btn g21-next" id="g21-next">'+(round===4?"Ver resultado":"Próxima missão →")+'</button>';
- $("#g21-next").onclick=()=>{round++;nextQuestion()};
-}
-function finish(){clearInterval(timer);show('<div class="g21-result"><div>🏆✨🌎</div><h2>Missão concluída!</h2><p>Você fez <b>'+score+' de 5 pontos</b>!</p><p>'+(score>=4?"Explorador incrível!":"Continue praticando: cada rodada ensina algo novo.")+'</p><button class="primary-btn" id="g21-retry">Jogar novamente ↻</button></div>');$("#g21-retry").onclick=()=>launch(games.find(g=>g[4]===kind)?.[0]||"world-challenge")}
-function memory(type){
- const chosen=shuffle(base).slice(0,4),cards=shuffle(chosen.flatMap(c=>[{c,face:c.flag},{c,face:type==="flag-memory"?c.flag:c.name}]));let open=[],matched=0,tries=0,lock=false;
- show('<div class="g21-game"><div class="g21-top"><b>🧠 MEMÓRIA DO MUNDO</b><span id="g21-tries">0 tentativas</span></div><p>Encontre os pares de bandeira e país!</p><div class="g21-memory">'+cards.map((x,i)=>'<button class="g21-memory-card" data-memory="'+i+'">❔</button>').join("")+'</div><div id="g21-feedback" class="g21-feedback good">Toque em duas cartas para revelar!</div></div>');
- document.querySelectorAll("[data-memory]").forEach(b=>b.onclick=()=>{const i=+b.dataset.memory;if(lock||b.classList.contains("matched")||open.some(x=>x.i===i))return;b.textContent=cards[i].face;b.classList.add("flipped");open.push({i,b,c:cards[i].c});if(open.length===2){tries++;$("#g21-tries").textContent=tries+" tentativas";if(open[0].c.name===open[1].c.name){open.forEach(x=>x.b.classList.add("matched"));matched++;award(2);sound("success");open=[];if(matched===4){sound("win");$("#g21-feedback").innerHTML="🏆 Você encontrou todos os pares! <button class='text-btn' id='g21-retry'>Jogar de novo</button>";$("#g21-retry").onclick=()=>memory(type)}}else{sound("oops");lock=true;setTimeout(()=>{open.forEach(x=>{x.b.textContent="❔";x.b.classList.remove("flipped")});open=[];lock=false},850)}}});
-}
-function family(mode){
- const names=mode==="duel"?["Adulto","Criança"]:["Equipe Sol","Equipe Lua"];let scores=[0,0],n=0;
- function draw(){if(n>=10){const winner=scores[0]===scores[1]?"Empate!":names[scores[0]>scores[1]?0:1]+" venceu!";show('<div class="g21-result"><div>🏆👨‍👩‍👧‍👦</div><h2>'+winner+'</h2><p>'+names[0]+": "+scores[0]+" pontos · "+names[1]+": "+scores[1]+' pontos</p><button class="primary-btn" id="g21-family-again">Revanche!</button></div>');$("#g21-family-again").onclick=()=>family(mode);return}
- const c=base[Math.floor(Math.random()*base.length)],q=questionFor({...c});const active=n%2;show('<div class="g21-game"><div class="g21-top"><b>👪 VEZ DE: '+names[active]+'</b><span>'+names[0]+' '+scores[0]+' × '+scores[1]+' '+names[1]+'</span></div><div class="g21-bigflag">'+c.flag+'</div><h3>Qual é o país desta bandeira?</h3><div class="g21-options">'+shuffle([c.name,...shuffle(base.filter(x=>x.name!==c.name)).slice(0,3).map(x=>x.name)]).map(x=>'<button class="g21-option" data-family="'+x+'">'+x+'</button>').join("")+'</div><div id="g21-feedback"></div></div>');
- document.querySelectorAll("[data-family]").forEach(b=>b.onclick=()=>{document.querySelectorAll("[data-family]").forEach(x=>x.disabled=true);const ok=b.dataset.family===c.name;if(ok){scores[active]++;award(1);sound("success")}else sound("oops");$("#g21-feedback").innerHTML='<div class="g21-feedback '+(ok?"good":"try")+'">'+(ok?"Ponto para "+names[active]+"!":"A resposta era "+c.name+".")+'</div><button class="primary-btn" id="g21-family-next">Passar a vez →</button>';$("#g21-family-next").onclick=()=>{n++;draw()}})}
- draw();
-}
-function timed(type){
- seconds=type==="capital-timed"?45:30;score=0;let c=null,locked=false;
- function draw(){if(seconds<=0){clearInterval(timer);show('<div class="g21-result"><div>⏱️🏆</div><h2>Tempo encerrado!</h2><p>Você acertou '+score+' perguntas!</p><button class="primary-btn" id="g21-time-again">Tentar novamente</button></div>');$("#g21-time-again").onclick=()=>timed(type);return}
- c=base[Math.floor(Math.random()*base.length)];const q=questionFor({...c});show('<div class="g21-game"><div class="g21-top"><b>⚡ DESAFIO CONTRA O TEMPO</b><span>⏱️ <strong id="g21-clock">'+seconds+'</strong>s · ⭐ '+score+'</span></div><div class="g21-bigflag">'+c.flag+'</div><h3>'+(type==="capital-timed"?"Qual é a capital de "+c.name+"?":"Qual é o nome deste país?")+'</h3><div class="g21-options">'+(type==="capital-timed"?shuffle([c.capital,...shuffle(base.filter(x=>x.name!==c.name)).slice(0,3).map(x=>x.capital)]):shuffle([c.name,...shuffle(base.filter(x=>x.name!==c.name)).slice(0,3).map(x=>x.name)])).map(x=>'<button class="g21-option" data-timed="'+x+'">'+x+'</button>').join("")+'</div><div id="g21-feedback"></div></div>');document.querySelectorAll("[data-timed]").forEach(b=>b.onclick=()=>{if(locked)return;locked=true;const right=type==="capital-timed"?c.capital:c.name;if(b.dataset.timed===right){score++;award();sound("success")}else sound("oops");setTimeout(()=>{locked=false;draw()},350)})}
- draw();timer=setInterval(()=>{seconds--;const el=$("#g21-clock");if(el)el.textContent=seconds;if(seconds<=0){clearInterval(timer);draw()}},1000);
-}
-function continentPick(){
- const continents=[...new Set(base.map(c=>c.continent))];show('<div class="g21-game"><h3>Escolha um continente para explorar!</h3><div class="g21-options">'+continents.map(c=>'<button class="g21-option" data-contpick="'+c+'">'+c+'</button>').join("")+'</div></div>');
- document.querySelectorAll("[data-contpick]").forEach(b=>b.onclick=()=>{const c=b.dataset.contpick,found=base.filter(x=>x.continent===c);show('<div class="g21-game"><div class="g21-bigflag">🌍</div><h3>Explore '+c+'</h3><div class="g21-country-list">'+found.map(x=>'<div><span>'+x.flag+'</span><b>'+x.name+'</b><small>Capital: '+x.capital+'</small></div>').join("")+'</div><p>Escolha um país para descobrir uma curiosidade.</p><div class="g21-options">'+found.map(x=>'<button class="g21-option" data-countryfact="'+x.name+'">'+x.name+'</button>').join("")+'</div><div id="g21-feedback"></div></div>');document.querySelectorAll("[data-countryfact]").forEach(x=>x.onclick=()=>{const country=found.find(y=>y.name===x.dataset.countryfact);$("#g21-feedback").innerHTML='<div class="g21-feedback good">'+country.flag+' <b>'+country.name+'</b><br>'+country.fact+'<br>Capital: '+country.capital+'</div>'})});
-}
-function missions(){const tasks=["Encontre uma bandeira da África.","Descubra a capital de um país da Europa.","Identifique um país da América do Sul.","Encontre um país da Ásia.","Descubra um país da Oceania."];let i=0;function draw(){if(i===tasks.length){finish();return}const c=base.find(x=>["África","Europa","América do Sul","Ásia","Oceania"][i]===x.continent)||base[i];const correct=i===0?"África":i===1?"Roma":i===2?"Brasil":i===3?"Japão":"Austrália";let opts=i===0?["África","Europa","Ásia","Oceania"]:i===1?["Roma","Paris","Cairo","Tóquio"]:i===2?["Brasil","Canadá","Índia","Egito"]:i===3?["Japão","México","Itália","Quênia"]:["Austrália","França","Argentina","Índia"];show('<div class="g21-game"><div class="g21-top"><b>🚀 MISSÃO '+(i+1)+' / 5</b><span>⭐ '+score+'</span></div><h3>'+tasks[i]+'</h3><div class="g21-options">'+shuffle(opts).map(x=>'<button class="g21-option" data-mission="'+x+'">'+x+'</button>').join("")+'</div><div id="g21-feedback"></div></div>');document.querySelectorAll("[data-mission]").forEach(b=>b.onclick=()=>{const ok=b.dataset.mission===correct;if(ok){score++;award();sound("success")}else sound("oops");$("#g21-feedback").innerHTML='<div class="g21-feedback '+(ok?"good":"try")+'">'+(ok?"Missão cumprida!":"A resposta era "+correct+".")+'</div><button class="primary-btn" id="g21-mission-next">Próxima missão →</button>';$("#g21-mission-next").onclick=()=>{i++;draw()}})}draw()}
+function install(){const p=$(".learning-panel");if(!p||$("#all-21-games"))return;const s=document.createElement("section");s.id="all-21-games";s.className="games21-section";s.innerHTML='<div class="games21-heading"><div><div class="eyebrow">🎮 CENTRAL DE JOGOS</div><h2>21 brincadeiras com desafios diferentes!</h2><p>Cada atividade tem uma maneira própria de jogar.</p></div><span class="games21-count">21 JOGOS</span></div><div class="games21-grid">'+G.map((g,i)=>'<article class="game21-card"><div class="game21-icon">'+g[2]+'</div><div class="game21-num">JOGO '+(i+1)+'</div><h3>'+g[1]+'</h3><p>'+g[3]+'</p><button data-game21="'+g[0]+'">Jogar agora →</button></article>').join("")+'</div>';p.parentNode.insertBefore(s,p);s.onclick=e=>{const b=e.target.closest("[data-game21]");if(b)launch(b.dataset.game21)}}
+function quiz(){let i=0;function draw(){if(i===5)return end("Desafio concluído","Você fez "+score+" pontos.");let c=pick(),a=sh([c.name,...sh(C.filter(x=>x!==c)).slice(0,3).map(x=>x.name)]);show("Desafio do Explorador","Qual país tem esta bandeira?",'<div class="g21-bigflag">'+c.flag+'</div>'+options(a,"data-a"));document.querySelectorAll("[data-a]").forEach(b=>b.onclick=()=>{let ok=b.dataset.a===c.name;if(ok){score++;star()}sound(ok);i++;draw()})}draw()}
+function typing(){let i=0;function draw(){if(i===6)return end("Capitais dominadas",score+" respostas certas de 6.");let c=pick();show("Capital em Foco","Digite a capital de "+c.name,'<div class="g21-bigflag">'+c.flag+'</div><input id="g21-input" class="g21-option" placeholder="Digite a capital"><button class="primary-btn" id="g21-check">Conferir</button><div id="g21-msg"></div>');$("#g21-check").onclick=()=>{let v=$("#g21-input").value.trim().normalize("NFD").replace(/[\u0300-\u036f]/g,"").toLowerCase(),ok=v===c.capital.normalize("NFD").replace(/[\u0300-\u036f]/g,"").toLowerCase();if(ok){score++;star()}sound(ok);$("#g21-msg").textContent=ok?"Acertou!":"Resposta: "+c.capital;$("#g21-check").textContent="Próxima";$("#g21-check").onclick=()=>{i++;draw()}}}draw()}
+function family(){let n=0,s=[0,0];function draw(){if(n===8)return end("Fim da disputa","Adulto: "+s[0]+" · Criança: "+s[1]+" pontos.");let c=pick(),t=n%2;show("Batalha em Família","Vez de "+(t?"Criança":"Adulto")+". Observe a bandeira e tente lembrar o país.",'<div class="g21-bigflag">'+c.flag+'</div><button class="primary-btn" id="reveal">Revelar resposta</button><div id="answer"></div>');$("#reveal").onclick=()=>{$("#answer").innerHTML="<h2>"+c.name+"</h2><p>"+c.capital+" · "+c.continent+"</p><button id='point' class='primary-btn'>Acertou! +1</button><button id='skip' class='text-btn'>Passar</button>";$("#point").onclick=()=>{s[t]++;n++;draw()};$("#skip").onclick=()=>{n++;draw()}}}draw()}
+function mystery(){let c=pick(),i=0,cl=["Fico em "+c.continent+".","Minha capital é "+c.capital+".",c.fact];function draw(){show("País Misterioso","Revele pistas uma a uma para descobrir o país.",'<div class="g21-clue">'+cl.slice(0,i+1).join("<br><br>")+'</div><button class="primary-btn" id="nextclue">'+(i<2?"Próxima pista":"Mostrar resposta")+'</button><div id="mystery-answer"></div>');$("#nextclue").onclick=()=>{if(i<2){i++;draw()}else{$("#mystery-answer").innerHTML="<h2>"+c.flag+" "+c.name+"</h2><button class='primary-btn' id='newm'>Novo mistério</button>";$("#newm").onclick=()=>{c=pick();i=0;draw()}}}}draw()}
+function bingo(){let cells=sh(C).slice(0,9),called=sh(cells),i=0;function draw(){if(i===9)return end("Bingo!","Você completou o tabuleiro.");let target=called[i];show("Bingo Geográfico","Encontre e marque: <b>"+target.name+"</b>",'<div class="g21-memory">'+cells.map((c,j)=>'<button class="g21-memory-card" data-cell="'+j+'">'+c.flag+'<small>'+c.name+'</small></button>').join("")+'</div>');document.querySelectorAll("[data-cell]").forEach(b=>b.onclick=()=>{let ok=cells[+b.dataset.cell]===target;if(ok){b.classList.add("matched");b.disabled=true;i++;star();draw()}else{b.classList.add("wrong");sound(false)}})}draw()}
+function sort(){let list=sh(C).slice(0,6),i=0;function draw(){if(i===6)return end("Continentes organizados",score+" países classificados corretamente.");let c=list[i];show("Organize os Continentes","Coloque este cartão na região correta.",'<div class="g21-bigflag">'+c.flag+'</div><h2>'+c.name+'</h2>'+options(["África","América do Norte","América do Sul","Ásia","Europa","Oceania"],"data-sort"));document.querySelectorAll("[data-sort]").forEach(b=>b.onclick=()=>{let ok=b.dataset.sort===c.continent;if(ok){score++;star()}sound(ok);i++;draw()})}draw()}
+function builder(){let seq=["azul","branco","vermelho"],chosen=[];function draw(){show("Monte a Bandeira","Construa a bandeira da França: escolha as faixas na ordem correta.",options(["azul","branco","vermelho","verde","amarelo"],"data-color")+'<p>Faixas escolhidas: '+chosen.join(" · ")+'</p><button class="primary-btn" id="reset">Limpar</button><button class="primary-btn" id="check">Conferir</button><div id="msg"></div>');document.querySelectorAll("[data-color]").forEach(b=>b.onclick=()=>{if(chosen.length<3){chosen.push(b.dataset.color);draw()}});$("#reset").onclick=()=>{chosen=[];draw()};$("#check").onclick=()=>{let ok=chosen.join("|")===seq.join("|");$("#msg").textContent=ok?"Bandeira montada! 🇫🇷":"Ainda não está na ordem correta.";if(ok)star();sound(ok)}}draw()}
+function hunt(){let tasks=[["Qual país tem formato de bota?","Itália"],["Onde ficam as pirâmides de Gizé?","Egito"],["Onde nasceu o tango?","Argentina"],["Onde fica o Taj Mahal?","Índia"]],i=0;function draw(){if(i===4)return end("Caça concluída",score+" pistas resolvidas.");let t=tasks[i];show("Caça ao País",t[0],options(sh(C).slice(0,8).map(c=>c.name),"data-hunt"));document.querySelectorAll("[data-hunt]").forEach(b=>b.onclick=()=>{let ok=b.dataset.hunt===t[1];if(ok){score++;star()}sound(ok);i++;draw()})}draw()}
+function tf(){let q=[["O Japão fica na Ásia.",1],["A capital do Brasil é o Rio de Janeiro.",0],["O Egito fica na África.",1],["A Torre Eiffel fica na Itália.",0],["A capital da Austrália é Camberra.",1]],i=0;function draw(){if(i===5)return end("Fato ou Fake",score+" de 5 afirmações corretas.");show("Fato ou Fake",q[i][0],'<div class="g21-options"><button class="g21-option" data-tf="1">Verdadeiro</button><button class="g21-option" data-tf="0">Falso</button></div>');document.querySelectorAll("[data-tf]").forEach(b=>b.onclick=()=>{let ok=+b.dataset.tf===q[i][1];if(ok){score++;star()}sound(ok);i++;draw()})}draw()}
+function reaction(){let seconds=30,i=0;function draw(){if(i===10)return end("Corrida concluída",score+" países corretos.");let region=["África","Europa","Ásia","Oceania","América do Sul"][i%5],list=sh(C).slice(0,8);show("Corrida dos Continentes","Toque somente nos países de <b>"+region+"</b>. Tempo: "+seconds+"s",'<div class="g21-options">'+list.map(c=>'<button class="g21-option" data-react="'+c.name+'">'+c.flag+' '+c.name+'</button>').join("")+'</div>');document.querySelectorAll("[data-react]").forEach(b=>b.onclick=()=>{let c=C.find(x=>x.name===b.dataset.react),ok=c.continent===region;if(ok){score++;star()}sound(ok);i++;draw()})}draw();timer=setInterval(()=>{seconds--;if(seconds<=0)end("Tempo esgotado",score+" acertos.")},1000)}
+function route(){let list=sh(C),stops=[];function draw(){show("Rota de Viagem","Monte uma viagem escolhendo quatro destinos sem repetir.",'<div class="g21-country-list">'+stops.map((c,i)=>'<div>'+(i+1)+". "+c.flag+" "+c.name+"</div>").join("")+'</div><div class="g21-options">'+list.filter(c=>!stops.includes(c)).map(c=>'<button class="g21-option" data-stop="'+c.name+'">'+c.flag+" "+c.name+"</button>").join("")+'</div>');document.querySelectorAll("[data-stop]").forEach(b=>b.onclick=()=>{stops.push(list.find(c=>c.name===b.dataset.stop));if(stops.length===4)end("Rota montada",stops.map(c=>c.name).join(" → "));else draw()})}draw()}
+function culture(){let list=sh(C).slice(0,6),i=0;function draw(){if(i===6)return end("Detetives da Cultura",score+" tradições descobertas.");let c=list[i];show("Detetives da Cultura","A qual país pertence esta tradição?",'<div class="g21-clue">🎭 '+c.culture+'</div>'+options(sh([c,...sh(C.filter(x=>x!==c)).slice(0,3)]).map(x=>x.name),"data-culture"));document.querySelectorAll("[data-culture]").forEach(b=>b.onclick=()=>{let ok=b.dataset.culture===c.name;if(ok){score++;star()}sound(ok);i++;draw()})}draw()}
+function rank(){let list=sh(C).slice(0,5).sort((a,b)=>a.area-b.area),chosen=[];function draw(){show("Maior para Menor","Escolha os países do menor para o maior território.",options(sh(list.filter(c=>!chosen.includes(c))).map(c=>c.name),"data-rank")+'<p>Ordem: '+chosen.map(c=>c.name).join(" → ")+'</p>');document.querySelectorAll("[data-rank]").forEach(b=>b.onclick=()=>{chosen.push(list.find(c=>c.name===b.dataset.rank));if(chosen.length===5){let ok=chosen.every((c,i)=>c===list[i]);if(ok)star(3);end(ok?"Ordem perfeita!":"Tente novamente",ok?"Sequência correta!":"A ordem não ficou certa.")}else draw()})}draw()}
+function passport(){let regions=["América do Sul","América do Norte","Ásia","Europa","África","Oceania"],done=[];function draw(){show("Passaporte do Explorador","Carimbe seu passaporte ao visitar cada região.",'<div class="g21-country-list">'+regions.map(r=>'<div><b>'+r+'</b><small>'+(done.includes(r)?"✅ Carimbado":"⬜ Pendente")+'</small></div>').join("")+'</div>'+options(regions.filter(r=>!done.includes(r)),"data-stamp"));document.querySelectorAll("[data-stamp]").forEach(b=>b.onclick=()=>{done.push(b.dataset.stamp);star();if(done.length===6)end("Passaporte completo","Você visitou todas as regiões!");else draw()})}draw()}
+function grid(){let cells=sh(C).slice(0,9),target=cells[Math.floor(Math.random()*9)];show("Coordenadas Secretas","Encontre "+target.name+" na grade. Use as coordenadas para localizar.",'<div class="g21-memory">'+cells.map((c,i)=>'<button class="g21-memory-card" data-grid="'+i+'">'+String.fromCharCode(65+i%3)+(Math.floor(i/3)+1)+'</button>').join("")+'</div><div id="grid-msg"></div>');document.querySelectorAll("[data-grid]").forEach(b=>b.onclick=()=>{let ok=cells[+b.dataset.grid]===target;if(ok){star();$("#grid-msg").textContent="Localizado: "+target.flag+" "+target.name;sound(true)}else{b.disabled=true;b.textContent="×";sound(false)}})}
+function market(){let items=[["suco",3],["fruta",2],["pão",4],["queijo",5],["arroz",6]],cart=[];function draw(){let total=cart.reduce((s,x)=>s+x[1],0);show("Mercadinho do Mundo","Você tem 10 moedas. Compre sem ultrapassar o limite.",'<h2>🪙 '+total+' / 10</h2>'+options(items.filter(x=>!cart.includes(x)&&total+x[1]<=10).map(x=>x[0]+" · "+x[1]),"data-buy")+'<p>'+cart.map(x=>x[0]).join(", ")+'</p><button class="primary-btn" id="pay">Finalizar compra</button>');document.querySelectorAll("[data-buy]").forEach(b=>b.onclick=()=>{let item=items.find(x=>b.dataset.buy===x[0]+" · "+x[1]);cart.push(item);draw()});$("#pay").onclick=()=>end("Compra finalizada","Você comprou "+cart.length+" itens e gastou "+total+" moedas.")}draw()}
+function climate(){let c=pick(),hot=["óculos de sol","protetor solar","chapéu"],cold=["casaco","luvas","cachecol"],items=["óculos de sol","protetor solar","chapéu","casaco","luvas","cachecol"],selected=[];show("Mala para Cada Clima","Você vai viajar para "+c.name+". Selecione três itens para a mala.",options(items,"data-item")+'<p id="climate-msg"></p>');document.querySelectorAll("[data-item]").forEach(b=>b.onclick=()=>{if(selected.includes(b.dataset.item)||selected.length===3)return;selected.push(b.dataset.item);b.disabled=true;if(selected.length===3){let right=(c.continent==="África"||c.continent==="Oceania")?hot:cold,hits=selected.filter(x=>right.includes(x)).length;star(hits);$("#climate-msg").textContent=hits+" itens adequados. Confira as escolhas!"}})}
+function diary(){let c=pick();show("Diário de Descobertas","Leia a curiosidade e registre sua descoberta.",'<div class="g21-bigflag">'+c.flag+'</div><h2>'+c.name+'</h2><p>'+c.fact+'</p><p>Capital: '+c.capital+' · '+c.continent+'</p><button class="primary-btn" id="save-diary">Guardar no diário</button><div id="diary-msg"></div>');$("#save-diary").onclick=()=>{$("#diary-msg").textContent="📔 Descoberta registrada!";star()}}
 document.addEventListener("DOMContentLoaded",install);if(document.readyState!=="loading")install();
 })();

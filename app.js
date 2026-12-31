@@ -85,7 +85,7 @@ function continentGame(){
  const round=shuffle(countries).slice(0,5);let i=0,points=0;
  function draw(){
   if(i===round.length){$("#activity-content").innerHTML='<div class="result-screen"><div class="result-cup">🌍</div><h3>Aventura concluída!</h3><p>Você acertou '+points+' de '+round.length+' países.</p><button class="primary-btn" id="continent-again">Jogar de novo ↻</button></div>';$("#continent-again").onclick=continentGame;return}
-  const c=round[i],opts=shuffle(["Africa","Asia","Europe","North America","South America","Oceania"]);
+  const c=round[i],opts=shuffle(["África","Ásia","Europa","América do Norte","América do Sul","Oceania"]);
   $("#activity-content").innerHTML='<div class="quiz"><div class="quiz-topline"><span>🧭 🌍 VIAGEM PELO PLANETA</span><span>'+(i+1)+' / '+round.length+'</span></div><div class="quiz-flag">'+c.flag+'</div><h3>Onde fica o país '+c.name+'?</h3><div class="answers">'+opts.map(o=>'<button class="answer" data-continent="'+o+'">'+o+'</button>').join("")+'</div><div id="feedback"></div></div>';
   document.querySelectorAll("[data-continent]").forEach(b=>b.onclick=()=>{const ok=b.dataset.continent===c.continent;document.querySelectorAll("[data-continent]").forEach(x=>{x.disabled=true;if(x.dataset.continent===c.continent)x.classList.add("correct")});if(!ok)b.classList.add("wrong");if(ok){points++;progress.stars++;save()}$("#feedback").innerHTML='<div class="feedback '+(ok?"good":"try")+'">'+(ok?"🌟 Isso aí!":"💡 A resposta certa é")+' '+c.continent+'. '+c.fact+'</div><button class="primary-btn next-btn" id="continent-next">Próxima aventura →</button>';$("#continent-next").onclick=()=>{i++;draw()}});
  }

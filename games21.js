@@ -39,7 +39,7 @@ const games=[
 ["regional-journey","Regional Exploration Journey","🧳","Viaje por regiões do planeta e descubra seus países.","region"],
 ["daily-discovery","Daily Discovery","☀️","Uma descoberta diária com pergunta e curiosidade.","daily"]
 ];
-const oldModes={ "world-challenge":"quiz","flag-master":"quiz","map-explorer":"continents","mystery-country":"missing-country","world-memory":"memory","continent-adventure":"continents","find-country":"missing-country","flag-memory":"memory" };
+const oldModes={ "map-explorer":"continents","mystery-country":"missing","world-memory":"memory" };
 function install(){
  const panel=$(".learning-panel");
  if(!panel||$("#all-21-games"))return;
@@ -101,7 +101,7 @@ function answer(btn,q){
 }
 function finish(){clearInterval(timer);show('<div class="g21-result"><div>🏆✨🌎</div><h2>Missão concluída!</h2><p>Você fez <b>'+score+' de 5 pontos</b>!</p><p>'+(score>=4?"Explorador incrível!":"Continue praticando: cada rodada ensina algo novo.")+'</p><button class="primary-btn" id="g21-retry">Jogar novamente ↻</button></div>');$("#g21-retry").onclick=()=>launch(games.find(g=>g[4]===kind)?.[0]||"world-challenge")}
 function memory(type){
- const chosen=shuffle(base).slice(0,4),cards=shuffle(chosen.flatMap(c=>[{c,face:type==="flag-memory"?c.flag:c.flag},{c,face:type==="flag-memory"?c.name:c.name}]));let open=[],matched=0,tries=0,lock=false;
+ const chosen=shuffle(base).slice(0,4),cards=shuffle(chosen.flatMap(c=>[{c,face:c.flag},{c,face:type==="flag-memory"?c.flag:c.name}]));let open=[],matched=0,tries=0,lock=false;
  show('<div class="g21-game"><div class="g21-top"><b>🧠 MEMÓRIA DO MUNDO</b><span id="g21-tries">0 tentativas</span></div><p>Encontre os pares de bandeira e país!</p><div class="g21-memory">'+cards.map((x,i)=>'<button class="g21-memory-card" data-memory="'+i+'">❔</button>').join("")+'</div><div id="g21-feedback" class="g21-feedback good">Toque em duas cartas para revelar!</div></div>');
  document.querySelectorAll("[data-memory]").forEach(b=>b.onclick=()=>{const i=+b.dataset.memory;if(lock||b.classList.contains("matched")||open.some(x=>x.i===i))return;b.textContent=cards[i].face;b.classList.add("flipped");open.push({i,b,c:cards[i].c});if(open.length===2){tries++;$("#g21-tries").textContent=tries+" tentativas";if(open[0].c.name===open[1].c.name){open.forEach(x=>x.b.classList.add("matched"));matched++;award(2);sound("success");open=[];if(matched===4){sound("win");$("#g21-feedback").innerHTML="🏆 Você encontrou todos os pares! <button class='text-btn' id='g21-retry'>Jogar de novo</button>";$("#g21-retry").onclick=()=>memory(type)}}else{sound("oops");lock=true;setTimeout(()=>{open.forEach(x=>{x.b.textContent="❔";x.b.classList.remove("flipped")});open=[];lock=false},850)}}});
 }
